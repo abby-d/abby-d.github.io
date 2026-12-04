@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap'
 import { unified } from '@astrojs/markdown-remark'
 import tailwindcss from '@tailwindcss/vite'
 import { rehypeLinksNewTab, rehypeMermaidPre } from './packages/blog/rehype.ts'
+import { remarkMdLinks } from './src/plugins/remark-md-links.ts'
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,11 +14,16 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },
     processor: unified({
+      remarkPlugins: [remarkMdLinks],
       rehypePlugins: [rehypeMermaidPre, rehypeLinksNewTab],
     }),
   },
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: { include: ['mermaid'] },
+    // Always copy PDFs as files; Vite would otherwise inline small ones as data: URLs.
+    build: {
+      assetsInlineLimit: (file) => (file.endsWith('.pdf') ? false : undefined),
+    },
   },
 })

@@ -42,9 +42,26 @@ function isMermaidPre(node: HastNode): boolean {
   )
 }
 
-function toMermaidFigures(node: HastNode): void {
+/**
+ * Every diagram needs `accTitle:` and `accDescr:` lines, which Mermaid turns
+ * into the SVG's <title> and <desc> for screen readers.
+ */
+function requireDescription(source: string, file: string): void {
+  const missing = ['accTitle', 'accDescr'].filter(
+    (key) => !new RegExp(`^\\s*${key}\\s*[:{]`, 'm').test(source),
+  )
+  if (missing.length === 0) return
+  const firstLine = source.split('\n').find((line) => line.trim()) ?? ''
+  throw new Error(
+    `${file}: Mermaid diagram "${firstLine.trim()}" is missing ${missing.join(' and ')}. ` +
+      'Add lines like `accTitle: Short name` and `accDescr: One or two sentences on what the diagram shows.`',
+  )
+}
+
+function toMermaidFigures(node: HastNode, file: string): void {
   if (isMermaidPre(node)) {
     const source = collectText(node).replace(/^\n+|\n+$/g, '')
+    requireDescription(source, file)
     node.tagName = 'figure'
     node.properties = { className: ['mermaid-figure'] }
     node.children = [
@@ -57,7 +74,7 @@ function toMermaidFigures(node: HastNode): void {
     ]
     return
   }
-  node.children?.forEach(toMermaidFigures)
+  node.children?.forEach((child) => toMermaidFigures(child, file))
 }
 
 /**
@@ -66,7 +83,11 @@ function toMermaidFigures(node: HastNode): void {
  * Exclude `mermaid` from syntax highlighting so the source arrives as text.
  */
 export function rehypeMermaidPre() {
-  return (tree: HastNode) => toMermaidFigures(tree)
+  return (tree: HastNode, file: { path?: string }) =>
+    toMermaidFigures(
+      tree,
+      file.path ? file.path.replace(`${process.cwd()}/`, '') : 'Markdown file',
+    )
 }
 
 function openExternalInNewTab(node: HastNode): void {
