@@ -1,0 +1,70 @@
+---
+/** One page per ability: /project-management/, /information-architecture/, … */
+import type { GetStaticPaths } from 'astro'
+import CardGrid from '../components/CardGrid.astro'
+import FilterList from '../components/FilterList.astro'
+import ItemCard from '../components/ItemCard.astro'
+import PageLayout from '../layouts/PageLayout.astro'
+import { ENTRY_POINTS, type EntryPoint } from '../data/home.ts'
+import { ABILITIES, PROJECT_TYPES } from '../data/taxonomy.ts'
+import { getCaseStudiesFor } from '../lib/content.ts'
+import { caseStudyCard, presentValues } from '../lib/cards.ts'
+
+export const getStaticPaths = (() =>
+  ENTRY_POINTS.filter((entry) => entry.ability).map((entry) => ({
+    params: { ability: entry.href.replaceAll('/', '') },
+    props: { page: entry },
+  }))) satisfies GetStaticPaths
+
+const { page } = Astro.props as { page: EntryPoint & { ability: (typeof ABILITIES)[number] } }
+const { primary, alsoShows } = await getCaseStudiesFor(page.ability)
+const primaryCards = primary.map(caseStudyCard)
+const alsoCards = alsoShows.map(caseStudyCard)
+const featured = primaryCards.filter((card) => card.featured)
+const all = [...primaryCards, ...alsoCards]
+const otherAbilities = ABILITIES.filter((ability) => ability !== page.ability)
+---
+
+<PageLayout title={page.label} description={page.description}>
+  <Fragment slot="header">
+    <p class="bento-label">Case studies</p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{page.label}</h1>
+    <p class="text-muted-foreground mt-3 max-w-2xl">{page.description}</p>
+  </Fragment>
+
+  {all.length === 0 ? (
+    <p class="text-muted-foreground">Case studies are coming soon.</p>
+  ) : (
+    <div class="space-y-12">
+      {featured.length > 0 && (
+        <CardGrid heading="Featured" headingId="featured-heading">
+          {featured.map((card) => <ItemCard {...card} filters={{}} />)}
+        </CardGrid>
+      )}
+      <section aria-labelledby="all-heading">
+        <h2 id="all-heading" class="sr-only">All case studies</h2>
+        <FilterList
+          noun="case studies"
+          present={presentValues(all)}
+          groups={[
+            { key: 'also_shows', label: 'Also shows', options: otherAbilities },
+            { key: 'project_type', label: 'Project type', options: PROJECT_TYPES },
+          ]}
+        >
+          <div class="space-y-10">
+            {primaryCards.length > 0 && (
+              <CardGrid heading={`Led with ${page.label.toLowerCase()}`} headingId="primary-heading" section>
+                {primaryCards.map((card) => <ItemCard {...card} featured={false} />)}
+              </CardGrid>
+            )}
+            {alsoCards.length > 0 && (
+              <CardGrid heading={`Also shows ${page.label.toLowerCase()}`} headingId="also-heading" section>
+                {alsoCards.map((card) => <ItemCard {...card} featured={false} />)}
+              </CardGrid>
+            )}
+          </div>
+        </FilterList>
+      </section>
+    </div>
+  )}
+</PageLayout>

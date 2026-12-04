@@ -5,8 +5,16 @@ import type { Identity } from '../types.ts'
 
 type Props = Identity
 
-const { eyebrow, name, statement, primary, secondary, location, meta } =
-  Astro.props
+const {
+  eyebrow,
+  name,
+  statement,
+  primary,
+  secondary,
+  location,
+  meta = [],
+  portrait,
+} = Astro.props
 const escape = (value: string) =>
   value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 // One word per line, then an accent dot. Built as a string so no whitespace
@@ -41,22 +49,38 @@ const nameHtml = `${name.split(' ').map(escape).join('<br />')}<span>.</span>`
         {secondary.label} <span aria-hidden="true">→</span>
       </a>
     </div>
-    <a
-      class="identity-location bento-wake bento-wake-fade"
-      style="--wake-delay: 120ms"
-      href={withBase(location.href)}
-    >
-      {location.label}
-    </a>
+    {location && (
+      <a
+        class="identity-location bento-wake bento-wake-fade"
+        style="--wake-delay: 120ms"
+        href={withBase(location.href)}
+      >
+        {location.label}
+      </a>
+    )}
   </div>
-  <dl class="identity-meta">
-    {meta.map((item, i) => (
-      <div class="bento-wake bento-wake-up" style={`--wake-delay: ${i * 50}ms`}>
-        <dt>{item.label}</dt>
-        <dd>{item.value}</dd>
-      </div>
-    ))}
-  </dl>
+  {portrait && (
+    <figure class="identity-portrait portrait-frame">
+      <img
+        src={withBase(portrait)}
+        alt=""
+        width="256"
+        height="256"
+        decoding="async"
+        class="portrait-ink size-full object-contain"
+      />
+    </figure>
+  )}
+  {meta.length > 0 && (
+    <dl class="identity-meta">
+      {meta.map((item, i) => (
+        <div class="bento-wake bento-wake-up" style={`--wake-delay: ${i * 50}ms`}>
+          <dt>{item.label}</dt>
+          <dd>{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
 </BentoTile>
 
 <style>
@@ -148,6 +172,12 @@ const nameHtml = `${name.split(' ').map(escape).join('<br />')}<span>.</span>`
   .identity-location:hover {
     color: hsl(var(--primary));
     text-decoration: underline;
+  }
+  .identity-portrait {
+    width: 160px;
+    height: 160px;
+    margin: 0 34px 28px;
+    padding: 12px;
   }
   .identity-meta {
     display: flex;

@@ -6,8 +6,10 @@ export type Identity = {
   statement: string
   primary: Link
   secondary: Link
-  location: Link
-  meta: { label: string; value: string }[]
+  location?: Link
+  meta?: { label: string; value: string }[]
+  /** Image path under public/. Leave empty to show no portrait. */
+  portrait?: string
 }
 
 export type Featured = {

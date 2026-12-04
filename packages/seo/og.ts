@@ -25,7 +25,7 @@ const DEFAULT_COLORS = {
   background: 'hsl(36, 18%, 97%)',
   foreground: 'hsl(24, 10%, 8%)',
   muted: 'hsl(25, 6%, 38%)',
-  primary: 'hsl(22, 74%, 48%)',
+  primary: 'hsl(148, 38%, 28%)',
   border: 'hsl(30, 8%, 86%)',
   card: 'hsl(40, 25%, 99%)',
 }

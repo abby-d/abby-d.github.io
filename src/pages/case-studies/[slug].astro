@@ -1,0 +1,67 @@
+---
+import type { GetStaticPaths } from 'astro'
+import { render } from 'astro:content'
+import { Mermaid, TocInline } from '@terrazzo/blog'
+import { withBase } from '@terrazzo/ui'
+import CardGrid from '../../components/CardGrid.astro'
+import ItemCard from '../../components/ItemCard.astro'
+import MetaList from '../../components/MetaList.astro'
+import PageLayout from '../../layouts/PageLayout.astro'
+import { abilityPage } from '../../data/home.ts'
+import { getCaseStudies, getRelatedWriting, type CaseStudy } from '../../lib/content.ts'
+import { writingCard } from '../../lib/cards.ts'
+
+export const getStaticPaths = (async () =>
+  (await getCaseStudies()).map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }))) satisfies GetStaticPaths
+
+const { entry } = Astro.props as { entry: CaseStudy }
+const { title, summary, company, year, primary_ability, also_shows, project_type } = entry.data
+const { Content, headings } = await render(entry)
+const related = (await getRelatedWriting(entry)).map(writingCard)
+const primary = abilityPage(primary_ability)
+const hasDiagram = /^```mermaid/m.test(entry.body ?? '')
+const toc = headings
+  .filter((heading) => heading.depth === 2)
+  .map((heading) => ({ title: heading.text, url: `#${heading.slug}`, depth: heading.depth }))
+---
+
+<PageLayout title={title} description={summary} type="article">
+  <Fragment slot="header">
+    <a class="bento-label hover:text-primary" href={withBase(primary.href)}>← {primary.label}</a>
+    <h1 class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h1>
+    <p class="text-muted-foreground mt-3 max-w-2xl text-lg">{summary}</p>
+    {entry.data.draft && <p class="text-draft mt-3 font-mono text-xs uppercase">Draft: hidden on the live site</p>}
+    <MetaList
+      items={[
+        { label: 'Company', values: [company] },
+        { label: 'Year', values: [String(year)] },
+        {
+          label: 'Shows',
+          values: [primary_ability, ...also_shows].map((ability) => ({
+            label: ability,
+            href: abilityPage(ability).href,
+          })),
+        },
+        { label: 'Project type', values: project_type },
+      ]}
+    />
+  </Fragment>
+
+  <div class="max-w-3xl space-y-8">
+    <TocInline items={toc} />
+    <article class="prose max-w-none">
+      <Content />
+    </article>
+  </div>
+
+  {related.length > 0 && (
+    <CardGrid heading={related.length > 1 ? 'Related writing samples' : 'Related writing sample'} headingId="related-heading" class="mt-16">
+      {related.map((card) => <ItemCard {...card} featured={false} filters={{}} />)}
+    </CardGrid>
+  )}
+
+  {hasDiagram && <Mermaid />}
+</PageLayout>

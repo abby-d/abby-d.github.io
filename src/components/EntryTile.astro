@@ -1,0 +1,45 @@
+---
+/** One of the five home page entry points. The first one (`lead`) is larger. */
+import { BentoTile } from '@terrazzo/portfolio'
+import { Icon } from '@terrazzo/ui'
+import type { EntryPoint } from '../data/home.ts'
+
+interface Props {
+  entry: EntryPoint
+  /** e.g. "3 case studies"; hidden when empty. */
+  count?: string
+  lead?: boolean
+  delay?: number
+}
+
+const { entry, count, lead = false, delay = 0 } = Astro.props
+---
+
+<BentoTile
+  href={entry.href}
+  tile={lead ? 'lead' : 'entry'}
+  delay={delay}
+  class:list={[
+    'entry-tile flex flex-col p-6 sm:p-7',
+    lead ? 'col-span-1 sm:col-span-2 lg:col-span-4' : 'col-span-1 lg:col-span-3',
+  ]}
+>
+  <span class="text-primary bento-wake bento-wake-up" aria-hidden="true">
+    <Icon name={entry.icon} class="size-6" />
+  </span>
+  <h2 class:list={['mt-6 font-semibold tracking-tight text-balance', lead ? 'text-3xl' : 'text-xl']}>
+    {entry.label}
+  </h2>
+  <p class="text-muted-foreground mt-2 text-sm leading-relaxed">{entry.description}</p>
+  <span class="mt-auto flex items-center justify-between gap-3 pt-6">
+    <span class="bento-label">{count}</span>
+    <span class="bento-arrow" aria-hidden="true">View <span>→</span></span>
+  </span>
+</BentoTile>
+
+<style>
+  :global(.entry-tile) {
+    background: hsl(var(--card));
+    min-height: 220px;
+  }
+</style>

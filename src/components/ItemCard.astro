@@ -1,0 +1,81 @@
+---
+/**
+ * A case study or writing sample in a list. `filters` become data attributes
+ * that FilterList reads, e.g. { genre: ['How-to'] } → data-genre='["How-to"]'.
+ */
+import { withBase } from '@terrazzo/ui'
+
+interface Props {
+  href: string
+  title: string
+  summary: string
+  /** Short line above the title, e.g. "Example Company · 2025". */
+  eyebrow?: string
+  tags?: string[]
+  featured?: boolean
+  draft?: boolean
+  filters?: Record<string, string[]>
+  /** Heading level for the title; 3 inside a section with an h2. */
+  level?: 2 | 3
+}
+
+const {
+  href,
+  title,
+  summary,
+  eyebrow,
+  tags = [],
+  featured = false,
+  draft = false,
+  filters = {},
+  level = 3,
+} = Astro.props
+
+const Heading = `h${level}` as 'h2' | 'h3'
+const dataAttrs = Object.fromEntries(
+  Object.entries(filters).map(([key, values]) => [`data-${key}`, JSON.stringify(values)]),
+)
+---
+
+<li class="item-card bento-tile group relative flex flex-col p-5 sm:p-6" data-filter-item {...dataAttrs}>
+  {(eyebrow || draft) && (
+    <p class="bento-label flex flex-wrap items-center gap-2">
+      {eyebrow}
+      {draft && <span class="draft-badge">Draft</span>}
+    </p>
+  )}
+  <Heading class:list={['mt-2 font-semibold tracking-tight text-balance', featured ? 'text-2xl' : 'text-lg']}>
+    <a href={withBase(href)} class="after:absolute after:inset-0 focus-visible:outline-none">
+      {title}
+    </a>
+  </Heading>
+  <p class="text-muted-foreground mt-2 text-sm leading-relaxed">{summary}</p>
+  {tags.length > 0 && (
+    <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tags">
+      {tags.map((tag) => <li class="tag">{tag}</li>)}
+    </ul>
+  )}
+  <span class="bento-arrow mt-auto pt-4" aria-hidden="true">Read <span>→</span></span>
+</li>
+
+<style>
+  .item-card:focus-within {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  .tag {
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.4rem;
+    padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .draft-badge {
+    border-radius: 0.3rem;
+    background: hsl(var(--draft));
+    color: hsl(var(--draft-foreground));
+    padding: 1px 6px;
+    letter-spacing: 0.08em;
+  }
+</style>

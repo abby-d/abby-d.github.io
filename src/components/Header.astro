@@ -1,9 +1,17 @@
 ---
-import { withBase } from '@terrazzo/ui'
-import { ThemeToggle, buttonClass } from '@terrazzo/ui'
-import { NAV, SITE } from '../config.ts'
+import { Icon, ThemeToggle, buttonClass, withBase } from '@terrazzo/ui'
+import { PAGES, RESUME, SITE } from '../config.ts'
+import { ENTRY_POINTS } from '../data/home.ts'
 
+/** Entry points in ENTRY_POINTS order, then the other pages. */
+const nav = [
+  ...ENTRY_POINTS.map(({ label, href }) => ({ label, href })),
+  { label: PAGES.career.title, href: PAGES.career.href },
+]
 const pathname = Astro.url.pathname
+const isActive = (href: string) => pathname.startsWith(withBase(href))
+const resume = RESUME.href ? RESUME : undefined
+const linkClass = buttonClass({ variant: 'ghost', size: 'nav' })
 ---
 
 <header class="bg-background/90 supports-[backdrop-filter]:bg-background/70 border-border/60 sticky top-0 z-50 w-full border-b backdrop-blur-md">
@@ -16,31 +24,71 @@ const pathname = Astro.url.pathname
       <span class="border-foreground/20 group-hover:border-primary group-hover:text-primary flex h-9 w-9 items-center justify-center border font-mono text-sm transition-colors sm:h-8 sm:w-8">
         {SITE.monogram}
       </span>
-      <span class="sr-only sm:not-sr-only sm:inline-block sm:text-sm">
-        {SITE.title}
-      </span>
+      <span class="text-sm">{SITE.title}</span>
     </a>
 
-    <nav
-      aria-label="Main navigation"
-      class="flex min-w-0 items-center gap-0.5 sm:gap-1"
-    >
-      {NAV.map((link) => {
-        const active = pathname.startsWith(withBase(link.href))
-        return (
+    <div class="flex items-center gap-0.5 sm:gap-1">
+      <nav aria-label="Main navigation" class="hidden items-center gap-0.5 xl:flex">
+        {nav.map((link) => (
           <a
             href={withBase(link.href)}
-            aria-current={active ? 'page' : undefined}
-            class:list={[
-              buttonClass({ variant: 'ghost', size: 'nav' }),
-              active && 'bg-accent text-accent-foreground',
-            ]}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class:list={[linkClass, isActive(link.href) && 'bg-accent text-accent-foreground']}
           >
             {link.label}
           </a>
-        )
-      })}
+        ))}
+      </nav>
+      {resume && (
+        <a href={withBase(resume.href)} class={buttonClass({ variant: 'outline', size: 'nav' })}>
+          {resume.label}
+        </a>
+      )}
+      <details class="site-menu relative xl:hidden">
+        <summary class:list={[linkClass, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden']}>
+          Menu
+          <Icon name="chevron-down" class="site-menu-chevron size-4 transition-transform" />
+        </summary>
+        <nav
+          aria-label="Main navigation"
+          class="bg-background border-border absolute right-0 mt-2 flex w-64 flex-col rounded-lg border p-2 shadow-lg"
+        >
+          {nav.map((link) => (
+            <a
+              href={withBase(link.href)}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+              class:list={[
+                'hover:bg-accent rounded-md px-3 py-2.5 text-sm',
+                isActive(link.href) && 'bg-accent text-accent-foreground font-medium',
+              ]}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </details>
       <ThemeToggle />
-    </nav>
+    </div>
   </div>
 </header>
+
+<style>
+  .site-menu[open] :global(.site-menu-chevron) {
+    transform: rotate(180deg);
+  }
+</style>
+
+<script>
+  // Close the menu after navigating, on Escape, and on a click outside it.
+  const close = () =>
+    document.querySelectorAll<HTMLDetailsElement>('details.site-menu[open]').forEach((menu) => {
+      const hadFocus = menu.contains(document.activeElement)
+      menu.open = false
+      if (hadFocus) menu.querySelector('summary')?.focus()
+    })
+  document.addEventListener('astro:after-swap', close)
+  document.addEventListener('keydown', (event) => event.key === 'Escape' && close())
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('details.site-menu')) close()
+  })
+</script>

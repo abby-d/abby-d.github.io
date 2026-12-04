@@ -1,0 +1,24 @@
+---
+/** Label/value pairs under a detail page title. Values with an href become links. */
+import { withBase } from '@terrazzo/ui'
+
+type Value = string | { label: string; href: string }
+interface Props {
+  items: { label: string; values: Value[] }[]
+}
+
+const { items } = Astro.props
+---
+
+<dl class="meta-list mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+  {items.filter((item) => item.values.length > 0).map((item) => (
+    <div>
+      <dt class="bento-label">{item.label}</dt>
+      <dd class="mt-1 text-sm">
+        {item.values.map((value, i) => (
+          <>{i > 0 && ', '}{typeof value === 'string' ? value : <a class="link" href={withBase(value.href)}>{value.label}</a>}</>
+        ))}
+      </dd>
+    </div>
+  ))}
+</dl>

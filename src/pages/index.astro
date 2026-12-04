@@ -1,14 +1,67 @@
 ---
-/** Placeholder home for step 1. Step 4 replaces it with the intro and five entry points. */
-import PageLayout from '../layouts/PageLayout.astro'
-import { SITE } from '../config.ts'
+import { ContactTile, IdentityTile } from '@terrazzo/portfolio'
+import EntryTile from '../components/EntryTile.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { LINKS, PAGES, SITE } from '../config.ts'
+import { ENTRY_POINTS, INTRO } from '../data/home.ts'
+import { getCaseStudiesFor, getWritingSamples } from '../lib/content.ts'
+
+const plural = (n: number, one: string, many: string) =>
+  n === 0 ? '' : `${n} ${n === 1 ? one : many}`
+
+const tiles = await Promise.all(
+  ENTRY_POINTS.map(async (entry) => {
+    if (!entry.ability)
+      return { entry, count: plural((await getWritingSamples()).length, 'sample', 'samples') }
+    const { primary, alsoShows } = await getCaseStudiesFor(entry.ability)
+    return { entry, count: plural(primary.length + alsoShows.length, 'case study', 'case studies') }
+  }),
+)
+const [lead] = ENTRY_POINTS
 ---
 
-<PageLayout>
-  <h1 slot="header" class="text-4xl font-semibold tracking-tight">
-    {SITE.title}
-  </h1>
-  <p class="text-muted-foreground max-w-[60ch] leading-relaxed">
-    {SITE.description}
-  </p>
-</PageLayout>
+<BaseLayout description={SITE.description}>
+  <main class="relative mx-auto w-full max-w-6xl px-3 py-4 sm:px-4 sm:py-6 md:px-6 lg:py-8">
+    <div class="bento-grid home-bento">
+      <IdentityTile
+        eyebrow={INTRO.eyebrow}
+        name={SITE.title}
+        statement={INTRO.statement}
+        primary={{ label: `See ${lead.label.toLowerCase()}`, href: lead.href }}
+        secondary={{ label: PAGES.career.title, href: PAGES.career.href }}
+        portrait={SITE.portrait}
+      />
+      {tiles.map(({ entry, count }, i) => (
+        <EntryTile entry={entry} count={count} lead={i === 0} delay={60 + i * 40} />
+      ))}
+      <ContactTile
+        href={LINKS.email}
+        heading="Let's talk."
+        subheading="Placeholder line about the roles or projects you're open to."
+        action="Send an email"
+      />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .home-bento {
+    gap: 16px;
+  }
+  .home-bento :global(.bento-tile) {
+    border-radius: var(--tile-radius);
+    box-shadow: 0 3px 8px hsl(var(--foreground) / 0.015);
+  }
+  .home-bento :global(a.bento-tile:hover) {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px -20px hsl(var(--foreground) / 0.28);
+  }
+  .home-bento :global(.bento-tile) {
+    order: 0;
+  }
+  @media (max-width: 639px) {
+    .home-bento {
+      gap: 12px;
+    }
+  }
+</style>

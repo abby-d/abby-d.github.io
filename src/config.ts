@@ -30,8 +30,17 @@ export const LINKS = {
 /** Shown in the footer and as `sameAs` in structured data. */
 export const SOCIALS = [{ label: 'LinkedIn', href: LINKS.linkedin }]
 
-/** Header links. Filled from the home entry points in step 4. */
-export const NAV: { label: string; href: string }[] = []
+/**
+ * Résumé link in the header. Hidden while `href` is empty. Use a file under
+ * public/ (e.g. '/resume.pdf') or a full URL.
+ */
+export const RESUME = { label: 'Résumé', href: '' }
 
-/** Titles and descriptions for pages that aren't content entries. */
-export const PAGES = {} as Record<string, { title: string; description: string }>
+/** Pages that aren't entry points or content entries. The header nav adds these after the entry points. */
+export const PAGES = {
+  career: {
+    title: 'Career',
+    href: '/career/',
+    description: 'Roles, teams, and the work I did in each.',
+  },
+}

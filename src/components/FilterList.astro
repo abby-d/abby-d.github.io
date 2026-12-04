@@ -1,0 +1,128 @@
+---
+/**
+ * Filter chips over one or more lists of ItemCards. Within a group, chips
+ * match any selected value; across groups, an item must match every group.
+ * Without JavaScript the chips stay hidden and every item shows. Selections
+ * are kept in the URL (?genre=How-to&audience=Admins), so a filtered view can
+ * be shared.
+ */
+import { chipClass } from '@terrazzo/ui'
+
+interface Props {
+  /** Only values that some item has are shown as chips. */
+  groups: { key: string; label: string; options: readonly string[] }[]
+  /** Every value present in the items, per group key. */
+  present: Record<string, Set<string>>
+  /** Shown when nothing matches. */
+  noun?: string
+}
+
+const { groups, present, noun = 'items' } = Astro.props
+const shown = groups
+  .map((group) => ({ ...group, options: group.options.filter((o) => present[group.key]?.has(o)) }))
+  .filter((group) => group.options.length > 1)
+---
+
+<filter-list data-noun={noun}>
+  {shown.length > 0 && (
+    <div class="filter-bar mb-6 space-y-3" data-filter-bar hidden>
+      {shown.map((group) => (
+        <fieldset class="flex flex-wrap items-center gap-2" data-filter-group={group.key}>
+          <legend class="bento-label mb-2 w-full">{group.label}</legend>
+          {group.options.map((option) => (
+            <button type="button" class={chipClass} aria-pressed="false" data-value={option}>
+              {option}
+            </button>
+          ))}
+        </fieldset>
+      ))}
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <p class="text-muted-foreground text-sm" data-filter-status aria-live="polite"></p>
+        <button type="button" class="text-primary text-sm underline-offset-4 hover:underline" data-filter-clear hidden>
+          Clear filters
+        </button>
+      </div>
+    </div>
+  )}
+  <slot />
+  <p class="text-muted-foreground mt-6 text-sm" data-filter-empty hidden>
+    No {noun} match these filters.
+  </p>
+</filter-list>
+
+<script>
+  class FilterList extends HTMLElement {
+    private selected = new Map<string, Set<string>>()
+
+    connectedCallback() {
+      const bar = this.querySelector<HTMLElement>('[data-filter-bar]')
+      if (!bar) return
+      bar.hidden = false
+      const params = new URLSearchParams(location.search)
+      for (const group of this.groups()) {
+        const key = group.dataset.filterGroup!
+        const values = new Set(params.getAll(key))
+        this.selected.set(key, values)
+        for (const chip of this.chips(group)) {
+          chip.setAttribute('aria-pressed', String(values.has(chip.dataset.value!)))
+          chip.addEventListener('click', () => this.toggle(key, chip))
+        }
+      }
+      this.querySelector('[data-filter-clear]')?.addEventListener('click', () => {
+        this.selected.forEach((values) => values.clear())
+        this.querySelectorAll('[data-value]').forEach((chip) => chip.setAttribute('aria-pressed', 'false'))
+        this.update()
+      })
+      this.update(false)
+    }
+
+    private groups() {
+      return [...this.querySelectorAll<HTMLElement>('[data-filter-group]')]
+    }
+
+    private chips(group: HTMLElement) {
+      return [...group.querySelectorAll<HTMLButtonElement>('[data-value]')]
+    }
+
+    private toggle(key: string, chip: HTMLButtonElement) {
+      const values = this.selected.get(key)!
+      const value = chip.dataset.value!
+      if (values.has(value)) values.delete(value)
+      else values.add(value)
+      chip.setAttribute('aria-pressed', String(values.has(value)))
+      this.update()
+    }
+
+    private update(writeUrl = true) {
+      const items = [...this.querySelectorAll<HTMLElement>('[data-filter-item]')]
+      let visible = 0
+      for (const item of items) {
+        const match = [...this.selected].every(([key, values]) => {
+          if (values.size === 0) return true
+          const own: string[] = JSON.parse(item.dataset[key] ?? '[]')
+          return own.some((value) => values.has(value))
+        })
+        item.hidden = !match
+        if (match) visible++
+      }
+      for (const section of this.querySelectorAll<HTMLElement>('[data-filter-section]')) {
+        section.hidden = !section.querySelector('[data-filter-item]:not([hidden])')
+      }
+      const active = [...this.selected.values()].some((values) => values.size > 0)
+      const status = this.querySelector('[data-filter-status]')
+      if (status) status.textContent = active ? `Showing ${visible} of ${items.length} ${this.dataset.noun}` : ''
+      const clear = this.querySelector<HTMLElement>('[data-filter-clear]')
+      if (clear) clear.hidden = !active
+      const empty = this.querySelector<HTMLElement>('[data-filter-empty]')
+      if (empty) empty.hidden = visible > 0
+      if (writeUrl) {
+        const params = new URLSearchParams()
+        this.selected.forEach((values, key) => values.forEach((value) => params.append(key, value)))
+        const query = params.toString()
+        history.replaceState(history.state, '', query ? `?${query}` : location.pathname)
+      }
+    }
+  }
+
+  if (!customElements.get('filter-list')) customElements.define('filter-list', FilterList)
+</script>

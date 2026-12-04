@@ -1,0 +1,46 @@
+---
+import CardGrid from '../../components/CardGrid.astro'
+import FilterList from '../../components/FilterList.astro'
+import ItemCard from '../../components/ItemCard.astro'
+import PageLayout from '../../layouts/PageLayout.astro'
+import { ENTRY_POINTS } from '../../data/home.ts'
+import { AUDIENCES, GENRES } from '../../data/taxonomy.ts'
+import { getWritingSamples } from '../../lib/content.ts'
+import { presentValues, writingCard } from '../../lib/cards.ts'
+
+const page = ENTRY_POINTS.find((entry) => entry.href === '/writing/')!
+const cards = (await getWritingSamples()).map(writingCard)
+const featured = cards.filter((card) => card.featured)
+---
+
+<PageLayout title={page.label} description={page.description}>
+  <Fragment slot="header">
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{page.label}</h1>
+    <p class="text-muted-foreground mt-3 max-w-2xl">{page.description}</p>
+  </Fragment>
+
+  {cards.length === 0 ? (
+    <p class="text-muted-foreground">Writing samples are coming soon.</p>
+  ) : (
+    <div class="space-y-12">
+      {featured.length > 0 && (
+        <CardGrid heading="Featured" headingId="featured-heading">
+          {featured.map((card) => <ItemCard {...card} filters={{}} />)}
+        </CardGrid>
+      )}
+      <section aria-labelledby="all-heading">
+        <h2 id="all-heading" class="mb-4 text-xl font-semibold tracking-tight">All writing samples</h2>
+        <FilterList
+          noun="writing samples"
+          present={presentValues(cards)}
+          groups={[
+            { key: 'genre', label: 'Genre', options: GENRES },
+            { key: 'audience', label: 'Audience', options: AUDIENCES },
+          ]}
+        >
+          <CardGrid>{cards.map((card) => <ItemCard {...card} featured={false} />)}</CardGrid>
+        </FilterList>
+      </section>
+    </div>
+  )}
+</PageLayout>

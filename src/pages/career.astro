@@ -1,0 +1,20 @@
+---
+import { WorkTimeline } from '@terrazzo/portfolio'
+import PageLayout from '../layouts/PageLayout.astro'
+import { PAGES } from '../config.ts'
+import { ROLES } from '../data/career.ts'
+
+const page = PAGES.career
+---
+
+<PageLayout title={page.title} description={page.description}>
+  <Fragment slot="header">
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{page.title}</h1>
+    <p class="text-muted-foreground mt-3 max-w-2xl">{page.description}</p>
+  </Fragment>
+
+  <section aria-labelledby="experience-heading" class="max-w-3xl">
+    <h2 id="experience-heading" class="mb-2 text-2xl font-semibold tracking-tight">Experience</h2>
+    <WorkTimeline roles={ROLES} />
+  </section>
+</PageLayout>
