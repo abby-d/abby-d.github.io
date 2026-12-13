@@ -11,7 +11,7 @@ import MetaList from '../../components/MetaList.astro'
 import PageLayout from '../../layouts/PageLayout.astro'
 import { PDF_DIR } from '../../content.config.ts'
 import { getRelatedCaseStudies, getWritingSamples, pdfUrl, type WritingSample } from '../../lib/content.ts'
-import { caseStudyCard } from '../../lib/cards.ts'
+import { caseStudyCard, sortAudiences } from '../../lib/cards.ts'
 
 export const getStaticPaths = (async () =>
   (await getWritingSamples()).map((entry) => ({
@@ -20,7 +20,7 @@ export const getStaticPaths = (async () =>
   }))) satisfies GetStaticPaths
 
 const { entry } = Astro.props as { entry: WritingSample }
-const { title, summary, genre, audience, pdf } = entry.data
+const { title, summary, genre, audience, year, pdf } = entry.data
 const { Content } = await render(entry)
 const related = (await getRelatedCaseStudies(entry)).map(caseStudyCard)
 const hasDiagram = /^```mermaid/m.test(entry.body ?? '')
@@ -36,7 +36,8 @@ const pdfSize = pdf ? Math.max(1, Math.round(statSync(resolve(PDF_DIR, pdf)).siz
     <MetaList
       items={[
         { label: 'Genre', values: genre },
-        { label: 'Audience', values: [audience] },
+        { label: 'Audience', values: sortAudiences(audience) },
+        { label: 'Year', values: year ? [String(year)] : [] },
       ]}
     />
     {pdf && (

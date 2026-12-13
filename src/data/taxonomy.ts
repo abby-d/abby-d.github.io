@@ -23,7 +23,7 @@ export const PROJECT_TYPES = [
 
 export const GENRES = [
   'How-to',
-  'Conceptual',
+  'Overview',
   'Integration guide',
   'API reference',
   'Release notes',
@@ -35,10 +35,13 @@ export const GENRES = [
 
 export const AUDIENCES = [
   'End users',
-  'Admins',
-  'Developers',
+  'Customer admins',
+  'Partner tier A',
+  'Partner tier B',
   'Internal staff',
-  'Writers and SMEs',
+  'Developers',
+  'Writers',
+  'SMEs',
 ] as const
 
 export type Ability = (typeof ABILITIES)[number]

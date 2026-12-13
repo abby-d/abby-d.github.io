@@ -6,7 +6,8 @@ draft: true
 genre:
   - How-to
   - Integration guide
-audience: Developers
+audience:
+  - Developers
 related_case_study: "[[Docs platform migration]]"
 ---
 

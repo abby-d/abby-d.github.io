@@ -5,7 +5,8 @@ featured: false
 draft: true
 genre:
   - Release notes
-audience: Admins
+audience:
+  - Customer admins
 ---
 
 - **Audience:** Placeholder. Who the sample was for.

@@ -9,10 +9,10 @@ export type WritingSample = CollectionEntry<'writing'>
 const isListed = ({ data }: { data: { draft: boolean } }) =>
   import.meta.env.DEV || !data.draft
 
-/** Featured first, then newest year, then title. */
-const byFeaturedThenTitle = <T extends CaseStudy | WritingSample>(a: T, b: T) =>
+/** Featured first, then newest year (case studies only), then title. */
+const byFeaturedThenTitle = (a: CaseStudy | WritingSample, b: CaseStudy | WritingSample) =>
   Number(b.data.featured) - Number(a.data.featured) ||
-  ('year' in b.data && 'year' in a.data ? b.data.year - a.data.year : 0) ||
+  (a.collection === 'case_studies' && b.collection === 'case_studies' ? b.data.year - a.data.year : 0) ||
   a.data.title.localeCompare(b.data.title)
 
 export async function getCaseStudies(): Promise<CaseStudy[]> {

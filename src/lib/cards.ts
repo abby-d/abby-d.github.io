@@ -1,4 +1,5 @@
 /** Turns collection entries into ItemCard props and URLs. */
+import { AUDIENCES, type Audience } from '../data/taxonomy.ts'
 import type { CaseStudy, WritingSample } from './content.ts'
 
 export const caseStudyHref = (entry: CaseStudy) => `/case-studies/${entry.id}/`
@@ -20,17 +21,22 @@ export function caseStudyCard(entry: CaseStudy) {
   }
 }
 
+/** Audiences in AUDIENCES order, so labels read the same however the front matter is ordered. */
+export const sortAudiences = (audience: readonly Audience[]) =>
+  [...audience].sort((a, b) => AUDIENCES.indexOf(a) - AUDIENCES.indexOf(b))
+
 export function writingCard(entry: WritingSample) {
-  const { title, summary, genre, audience, featured, draft, pdf } = entry.data
+  const { title, summary, genre, audience, year, featured, draft, pdf } = entry.data
+  const eyebrow = [sortAudiences(audience).join(', '), year, pdf && 'PDF'].filter(Boolean).join(' · ')
   return {
     href: writingHref(entry),
     title,
     summary,
-    eyebrow: pdf ? `${audience} · PDF` : audience,
+    eyebrow,
     tags: genre,
     featured,
     draft,
-    filters: { genre, audience: [audience] },
+    filters: { genre, audience },
   }
 }
 

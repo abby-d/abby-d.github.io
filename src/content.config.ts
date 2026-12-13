@@ -81,7 +81,8 @@ const writing = defineCollection({
     /** Drafts show in the dev server only. */
     draft: z.boolean().default(false),
     genre: z.array(z.enum(GENRES)).min(1),
-    audience: z.enum(AUDIENCES),
+    audience: z.array(z.enum(AUDIENCES)).min(1),
+    year: optional(z.number().int().min(1990).max(2100)),
     /** A case study, as a `[[Note name]]` wikilink or entry ID. */
     related_case_study: optional(link('case_studies', 'case-studies')),
     /** A PDF in src/content/writing/files/, as `file.pdf` or `[[file.pdf]]`. */
