@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { defineCollection, reference } from 'astro:content'
 import { z } from 'astro/zod'
 import { glob } from 'astro/loaders'
-import { ABILITIES, AUDIENCES, GENRES, PROJECT_TYPES } from './data/taxonomy.ts'
+import { ABILITIES, AUDIENCES, DOCUMENT_TYPES, PROJECT_TYPES } from './data/taxonomy.ts'
 import { noteSlug, wikilinkToFileName, wikilinkToId } from './lib/slug.ts'
 
 /** Folder for PDF samples, inside the Obsidian vault. */
@@ -74,30 +74,45 @@ const case_studies = defineCollection({
 
 const writing = defineCollection({
   loader: notes('writing'),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string().max(240),
-    featured: z.boolean().default(false),
-    /** Drafts show in the dev server only. */
-    draft: z.boolean().default(false),
-    genre: z.array(z.enum(GENRES)).min(1),
-    audience: z.array(z.enum(AUDIENCES)).min(1),
-    year: optional(z.number().int().min(1990).max(2100)),
-    /** A case study, as a `[[Note name]]` wikilink or entry ID. */
-    related_case_study: optional(link('case_studies', 'case-studies')),
-    /** A PDF in src/content/writing/files/, as `file.pdf` or `[[file.pdf]]`. */
-    pdf: optional(
-      z.preprocess(
-        wikilinkToFileName,
-        z
-          .string()
-          .regex(/\.pdf$/i, 'pdf must name a .pdf file')
-          .refine((name) => existsSync(resolve(PDF_DIR, name)), {
-            message: `pdf file not found in ${PDF_DIR}/`,
-          }),
+  schema: z
+    .object({
+      title: z.string(),
+      summary: z.string().max(240),
+      featured: z.boolean().default(false),
+      /** Drafts show in the dev server only. */
+      draft: z.boolean().default(false),
+      document_type: z.array(z.enum(DOCUMENT_TYPES)).min(1),
+      audience: z.array(z.enum(AUDIENCES)).min(1),
+      year: optional(z.number().int().min(1990).max(2100)),
+      /** Required once the sample is published (see the refine() below). */
+      problem_solved: optional(z.string()),
+      /** Obsidian saves an empty list as `[]` or null, and a blank item as null. */
+      constraints: optional(
+        z.preprocess(
+          (v) => (Array.isArray(v) ? v.filter((item) => item !== null && item !== '') : v),
+          z.array(z.string()),
+        ),
       ),
-    ),
-  }),
+      what_to_notice: optional(z.string()),
+      /** A case study, as a `[[Note name]]` wikilink or entry ID. */
+      related_case_study: optional(link('case_studies', 'case-studies')),
+      /** A PDF in src/content/writing/files/, as `file.pdf` or `[[file.pdf]]`. */
+      pdf: optional(
+        z.preprocess(
+          wikilinkToFileName,
+          z
+            .string()
+            .regex(/\.pdf$/i, 'pdf must name a .pdf file')
+            .refine((name) => existsSync(resolve(PDF_DIR, name)), {
+              message: `pdf file not found in ${PDF_DIR}/`,
+            }),
+        ),
+      ),
+    })
+    .refine((d) => d.draft || Boolean(d.problem_solved), {
+      message: 'problem_solved is required when draft is false (add it, or set draft: true)',
+      path: ['problem_solved'],
+    }),
 })
 
 export const collections = { case_studies, writing }

@@ -1,0 +1,92 @@
+---
+/**
+ * The intro card under a writing sample's title: document type, audience and
+ * year, then the problem solved, constraints and what to notice. Empty parts
+ * are left out.
+ */
+import type { Audience } from '../data/taxonomy.ts'
+import { sortAudiences } from '../lib/cards.ts'
+
+interface Props {
+  documentType: readonly string[]
+  audience: readonly Audience[]
+  year?: number
+  problemSolved?: string
+  constraints?: readonly string[]
+  whatToNotice?: string
+}
+
+const { documentType, audience, year, problemSolved, constraints = [], whatToNotice } = Astro.props
+const audiences = sortAudiences(audience)
+---
+
+<section class="intro-card mt-6 max-w-3xl p-5 sm:p-6" aria-label="About this sample">
+  <dl class="flex flex-wrap gap-x-10 gap-y-4">
+    {documentType.length > 0 && (
+      <div>
+        <dt class="bento-label">Document type</dt>
+        <dd class="mt-1.5 text-sm">{documentType.join(', ')}</dd>
+      </div>
+    )}
+    {audiences.length > 0 && (
+      <div>
+        <dt class="bento-label">Audience</dt>
+        <dd class="mt-1.5">
+          <ul class="flex flex-wrap gap-1.5">
+            {audiences.map((value) => <li class="pill">{value}</li>)}
+          </ul>
+        </dd>
+      </div>
+    )}
+    {year && (
+      <div>
+        <dt class="bento-label">Year</dt>
+        <dd class="mt-1.5 text-sm">{year}</dd>
+      </div>
+    )}
+  </dl>
+
+  {(problemSolved || constraints.length > 0 || whatToNotice) && (
+    <div class="border-border mt-5 space-y-5 border-t pt-5 text-sm leading-relaxed">
+      {problemSolved && (
+        <div>
+          <h2 class="bento-label">Problem solved</h2>
+          <p class="mt-1.5">{problemSolved}</p>
+        </div>
+      )}
+      {constraints.length > 0 && (
+        <div>
+          <h2 class="bento-label">Constraints</h2>
+          <ul class="mt-1.5 list-disc space-y-1 ps-5 marker:text-muted-foreground">
+            {constraints.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      )}
+      {whatToNotice && (
+        <div>
+          <h2 class="bento-label">What to notice</h2>
+          <p class="mt-1.5">{whatToNotice}</p>
+        </div>
+      )}
+    </div>
+  )}
+</section>
+
+<style>
+  .intro-card {
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--tile-radius, 0.75rem);
+    background: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+  }
+  /* Same pill as the audience variant callouts (see styles.css), so readers can match them. */
+  .pill {
+    border: 1px solid rgb(156, 163, 175);
+    border-radius: 999px;
+    background: rgba(156, 163, 175, 0.15);
+    padding: 0.05em 0.7em;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+  }
+</style>

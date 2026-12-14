@@ -21,7 +21,7 @@ export const PROJECT_TYPES = [
   'AI',
 ] as const
 
-export const GENRES = [
+export const DOCUMENT_TYPES = [
   'How-to',
   'Overview',
   'Integration guide',
@@ -46,5 +46,5 @@ export const AUDIENCES = [
 
 export type Ability = (typeof ABILITIES)[number]
 export type ProjectType = (typeof PROJECT_TYPES)[number]
-export type Genre = (typeof GENRES)[number]
+export type DocumentType = (typeof DOCUMENT_TYPES)[number]
 export type Audience = (typeof AUDIENCES)[number]

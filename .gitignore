@@ -23,5 +23,10 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# Obsidian vault settings (the vault is src/content)
+# Obsidian settings, if src/content is ever opened as a vault
+# (notes are drafted in a separate vault and copied by scripts/sync-vault.mjs)
 src/content/.obsidian/
+
+# vault sync record: hashes of the files scripts/sync-vault.mjs wrote
+.vault-sync.json
+.vault-sync.json.tmp

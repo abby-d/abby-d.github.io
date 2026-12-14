@@ -354,4 +354,182 @@
   .prose > :last-child {
     margin-bottom: 0;
   }
+
+  /* —— Callouts (see src/plugins/remark-callouts.ts) ——
+     Colors start from the Obsidian snippet variant-callouts.css. Colors are
+     RGB channels: --callout-color for the outline and fill, --callout-text for
+     the text. A type with no rule below gets the plain grey box. */
+
+  .callout {
+    --callout-color: 156, 163, 175;
+    margin-block: 1.25em;
+    border: 1px solid rgb(var(--callout-color));
+    border-radius: calc(var(--radius) - 4px);
+    background: rgba(var(--callout-color), 0.1);
+    padding: 0.75em 1em;
+  }
+
+  .callout-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    color: hsl(var(--foreground));
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .callout-title-inner {
+    min-width: 0;
+  }
+
+  .callout-icon,
+  .callout-fold {
+    flex-shrink: 0;
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  .callout-content {
+    margin-top: 0.5em;
+  }
+
+  .callout-content > :first-child {
+    margin-top: 0;
+  }
+
+  .callout-content > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* Folding callouts: <details> with a <summary> title. */
+  summary.callout-title {
+    cursor: pointer;
+    list-style: none;
+    border-radius: calc(var(--radius) - 8px);
+  }
+
+  summary.callout-title::-webkit-details-marker {
+    display: none;
+  }
+
+  summary.callout-title:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  .callout-fold {
+    margin-inline-start: auto;
+    transition: transform 0.2s ease;
+  }
+
+  details.callout:not([open]) > .callout-title .callout-fold {
+    transform: rotate(-90deg);
+  }
+
+  /* Colored types: pale fill, with text and outline in a bolder shade. */
+  .callout[data-callout='info'] {
+    --callout-color: 37, 99, 235;
+    --callout-text: 30, 64, 175;
+  }
+  .callout[data-callout='warning'] {
+    --callout-color: 202, 138, 4;
+    --callout-text: 133, 77, 14;
+  }
+  .callout[data-callout='error'] {
+    --callout-color: 220, 38, 38;
+    --callout-text: 153, 27, 27;
+  }
+  .callout[data-callout='tip'] {
+    --callout-color: 22, 163, 74;
+    --callout-text: 22, 101, 52;
+  }
+  .callout[data-callout='employees-only'] {
+    --callout-color: 147, 51, 234;
+    --callout-text: 107, 33, 168;
+  }
+  .callout[data-callout='faq'] {
+    --callout-color: 107, 114, 128;
+    --callout-text: 55, 65, 81;
+  }
+
+  /* Lighter text in dark mode so it stays readable. */
+  .dark .callout[data-callout='info'] {
+    --callout-text: 147, 197, 253;
+  }
+  .dark .callout[data-callout='warning'] {
+    --callout-text: 253, 224, 71;
+  }
+  .dark .callout[data-callout='error'] {
+    --callout-text: 252, 165, 165;
+  }
+  .dark .callout[data-callout='tip'] {
+    --callout-text: 134, 239, 172;
+  }
+  .dark .callout[data-callout='employees-only'] {
+    --callout-text: 216, 180, 254;
+  }
+  .dark .callout[data-callout='faq'] {
+    --callout-text: 209, 213, 219;
+  }
+
+  .callout:is(
+      [data-callout='info'],
+      [data-callout='warning'],
+      [data-callout='error'],
+      [data-callout='tip'],
+      [data-callout='employees-only'],
+      [data-callout='faq']
+    ) {
+    color: rgb(var(--callout-text));
+  }
+
+  /* Prose gives these the foreground color; in a colored callout they follow its text. */
+  .callout:is(
+      [data-callout='info'],
+      [data-callout='warning'],
+      [data-callout='error'],
+      [data-callout='tip'],
+      [data-callout='employees-only'],
+      [data-callout='faq']
+    )
+    > .callout-title,
+  .callout:is(
+      [data-callout='info'],
+      [data-callout='warning'],
+      [data-callout='error'],
+      [data-callout='tip'],
+      [data-callout='employees-only'],
+      [data-callout='faq']
+    )
+    > .callout-content
+    :where(strong, a, h1, h2, h3, h4, code) {
+    color: inherit;
+  }
+
+  /* Audience variants: no fill, grey outline, "Audience" label, title as a pill. */
+  .callout[data-callout^='variant-'] {
+    background: transparent;
+  }
+
+  .callout[data-callout^='variant-'] > .callout-title {
+    flex-wrap: wrap;
+  }
+
+  .callout-label {
+    color: hsl(var(--muted-foreground));
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .callout[data-callout^='variant-'] > .callout-title .callout-title-inner {
+    border: 1px solid rgb(var(--callout-color));
+    border-radius: 999px;
+    background: rgba(var(--callout-color), 0.15);
+    padding: 0.05em 0.7em;
+    font-size: 0.85em;
+    font-weight: 500;
+  }
 }

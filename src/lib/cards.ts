@@ -26,17 +26,18 @@ export const sortAudiences = (audience: readonly Audience[]) =>
   [...audience].sort((a, b) => AUDIENCES.indexOf(a) - AUDIENCES.indexOf(b))
 
 export function writingCard(entry: WritingSample) {
-  const { title, summary, genre, audience, year, featured, draft, pdf } = entry.data
+  const { title, summary, document_type, audience, year, featured, draft, pdf } = entry.data
   const eyebrow = [sortAudiences(audience).join(', '), year, pdf && 'PDF'].filter(Boolean).join(' · ')
   return {
     href: writingHref(entry),
     title,
     summary,
     eyebrow,
-    tags: genre,
+    tags: document_type,
+    tagsLabel: 'Document type',
     featured,
     draft,
-    filters: { genre, audience },
+    filters: { document_type, audience },
   }
 }
 

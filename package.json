@@ -7,11 +7,14 @@
     "node": ">=26"
   },
   "scripts": {
+    "predev": "node scripts/sync-vault.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/sync-vault.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
+    "sync": "node scripts/sync-vault.mjs",
     "check:pdfs": "node scripts/check-pdfs.mjs"
   },
   "dependencies": {

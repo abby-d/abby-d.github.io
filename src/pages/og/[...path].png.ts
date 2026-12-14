@@ -36,7 +36,7 @@ export const getStaticPaths = (async () => {
       path: `writing/${entry.id}`,
       title: entry.data.title,
       description: entry.data.summary,
-      eyebrow: `Writing sample · ${entry.data.genre[0]}`,
+      eyebrow: `Writing sample · ${entry.data.document_type[0]}`,
     })
 
   return images.map((image) => ({ params: { path: image.path }, props: { image } }))

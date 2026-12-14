@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap'
 import { unified } from '@astrojs/markdown-remark'
 import tailwindcss from '@tailwindcss/vite'
 import { rehypeLinksNewTab, rehypeMermaidPre } from './packages/blog/rehype.ts'
+import { remarkCallouts } from './src/plugins/remark-callouts.ts'
 import { remarkMdLinks } from './src/plugins/remark-md-links.ts'
 
 // https://astro.build/config
@@ -14,7 +15,7 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },
     processor: unified({
-      remarkPlugins: [remarkMdLinks],
+      remarkPlugins: [remarkMdLinks, remarkCallouts],
       rehypePlugins: [rehypeMermaidPre, rehypeLinksNewTab],
     }),
   },

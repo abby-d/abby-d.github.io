@@ -4,7 +4,7 @@ import FilterList from '../../components/FilterList.astro'
 import ItemCard from '../../components/ItemCard.astro'
 import PageLayout from '../../layouts/PageLayout.astro'
 import { ENTRY_POINTS } from '../../data/home.ts'
-import { AUDIENCES, GENRES } from '../../data/taxonomy.ts'
+import { AUDIENCES, DOCUMENT_TYPES } from '../../data/taxonomy.ts'
 import { getWritingSamples } from '../../lib/content.ts'
 import { presentValues, writingCard } from '../../lib/cards.ts'
 
@@ -37,7 +37,7 @@ const featured = cards.filter((card) => card.featured)
           noun="writing samples"
           present={presentValues(cards)}
           groups={[
-            { key: 'genre', label: 'Genre', options: GENRES },
+            { key: 'document_type', label: 'Document type', options: DOCUMENT_TYPES },
             { key: 'audience', label: 'Audience', options: AUDIENCES },
           ]}
         >

@@ -3,19 +3,16 @@ title: Placeholder API quickstart
 summary: Placeholder writing sample. A fictional quickstart for a made-up REST API.
 featured: true
 draft: true
-genre:
+document_type:
   - How-to
   - Integration guide
 audience:
   - Developers
+problem_solved: Placeholder. What the reader needed to do.
+constraints:
+  - Placeholder. Limits you worked within.
+what_to_notice: Placeholder. Written during the docs platform migration.
 related_case_study: "[[Docs platform migration]]"
----
-
-- **Audience:** Placeholder. Who the sample was for.
-- **Purpose:** Placeholder. What the reader needed to do.
-- **Constraints:** Placeholder. Limits you worked within.
-- **What to notice:** Placeholder. Written during the [docs platform migration](<../case-studies/Docs platform migration.md>).
-
 ---
 
 ## Before you start

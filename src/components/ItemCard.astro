@@ -1,7 +1,7 @@
 ---
 /**
  * A case study or writing sample in a list. `filters` become data attributes
- * that FilterList reads, e.g. { genre: ['How-to'] } → data-genre='["How-to"]'.
+ * that FilterList reads, e.g. { document_type: ['How-to'] } → data-document_type='["How-to"]'.
  */
 import { withBase } from '@terrazzo/ui'
 
@@ -12,6 +12,8 @@ interface Props {
   /** Short line above the title, e.g. "Example Company · 2025". */
   eyebrow?: string
   tags?: string[]
+  /** Accessible name for the tag list, e.g. "Document type". */
+  tagsLabel?: string
   featured?: boolean
   draft?: boolean
   filters?: Record<string, string[]>
@@ -25,6 +27,7 @@ const {
   summary,
   eyebrow,
   tags = [],
+  tagsLabel = 'Tags',
   featured = false,
   draft = false,
   filters = {},
@@ -51,7 +54,7 @@ const dataAttrs = Object.fromEntries(
   </Heading>
   <p class="text-muted-foreground mt-2 text-sm leading-relaxed">{summary}</p>
   {tags.length > 0 && (
-    <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tags">
+    <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={tagsLabel}>
       {tags.map((tag) => <li class="tag">{tag}</li>)}
     </ul>
   )}
