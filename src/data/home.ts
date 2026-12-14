@@ -3,9 +3,9 @@ import type { Ability } from './taxonomy.ts'
 
 /** The intro at the top of the home page. */
 export const INTRO = {
-  eyebrow: 'Technical writer',
+  eyebrow: 'Technical writer | Information architect',
   statement:
-    'Placeholder intro. Two sentences on the kind of documentation you write, who it serves, and how you work.',
+    "I've spent 10+ years writing and structuring technical content for logistics and telecom software, for customers, partners, and internal teams. I build the standards, structures, and processes that keep documentation and microcopy accurate as products and teams change.",
 }
 
 export type EntryPoint = {
@@ -28,7 +28,7 @@ export const ENTRY_POINTS: EntryPoint[] = [
     href: '/writing/',
     icon: 'text',
     description:
-      'Writing samples: how-tos, guides, references, release notes, and more.',
+      'Writing samples: how-tos, overviews, style guides, release notes, and more.',
   },
   {
     label: 'Project management',
@@ -55,7 +55,7 @@ export const ENTRY_POINTS: EntryPoint[] = [
     label: 'Process improvement',
     href: '/process-improvement/',
     icon: 'chart',
-    description: 'Making docs work faster and more consistent across teams.',
+    description: 'Making documentation and other business processes faster and more consistent to support organizational goals.',
     ability: 'Process improvement',
   },
 ]
