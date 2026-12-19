@@ -33,26 +33,27 @@ The new guide opens with introductory sections, then follows the order users wor
 
 We also considered matching the product's navigation. We chose a process-based structure because it was closer to how users actually move through the product.
 
+**Before: organized by audience**
+
 ```mermaid
 flowchart TB
-  accTitle: User guide structure before and after
-  accDescr: Before, the user guide split into three audience sections, and each section held its own copy of the same topics. After, the guide has one set of sections in the order users work, and each topic is one article with conditional content for each audience.
-
-  subgraph before[Before: organized by audience]
-    g1[User guide] --> a1[Customer section] --> t1[Managing numbers, own copy]
-    g1 --> a2[Partner tier A section] --> t2[Managing numbers, own copy]
-    g1 --> a3[Partner tier B section] --> t3[Managing numbers, own copy]
-  end
-
-  subgraph after[After: organized by process, one article per topic]
-    direction LR
-    p0[Introduction] --> p1[Managing numbers] --> p2[Number features] --> p3[Plans] --> p4[UC solutions]
-  end
-
-  before ~~~ after
+  accTitle: User guide structure before, organized by audience
+  accDescr: The user guide split into three audience sections, one for customers and two for partner tiers. Each section held its own copy of the same topics.
+  guide[User guide] --> a1[Customer section] --> t1[Manage numbers, own copy]
+  guide --> a2[Partner tier A section] --> t2[Manage numbers, own copy]
+  guide --> a3[Partner tier B section] --> t3[Manage numbers, own copy]
 ```
 
-The diagram is simplified and shows only some of the sections.
+**After: organized by process, one article per topic**
+
+```mermaid
+flowchart TB
+  accTitle: User guide structure after, organized by process
+  accDescr: The user guide has one set of sections in the order users work, from introduction to managing numbers, plans, and UC solutions. Each topic is one article with conditional content for each audience.
+  p0[Introduction] --> p1[Manage numbers] --> p2[Plans] --> p3[UC solutions]
+```
+
+The diagrams are simplified and show only some of the sections.
 
 ### Keep one article for every audience
 
@@ -77,5 +78,5 @@ At first, Scroll Sites could only display macros that filtered by two labels or 
 
 ## Artifacts
 
-- Before-and-after structure diagram (above)
+- Before-and-after structure diagrams (above)
 - [Understand conditional content visibility](<../writing/Understand conditional content visibility.md>), the overview I wrote for internal staff
