@@ -4,6 +4,7 @@ import EntryTile from '../components/EntryTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { LINKS, PAGES, SITE } from '../config.ts'
 import { ENTRY_POINTS, INTRO } from '../data/home.ts'
+import { writingHref } from '../lib/cards.ts'
 import { getCaseStudiesFor, getWritingSamples } from '../lib/content.ts'
 
 const plural = (n: number, one: string, many: string) =>
@@ -11,8 +12,14 @@ const plural = (n: number, one: string, many: string) =>
 
 const tiles = await Promise.all(
   ENTRY_POINTS.map(async (entry) => {
-    if (!entry.ability)
-      return { entry, count: plural((await getWritingSamples()).length, 'sample', 'samples') }
+    if (!entry.ability) {
+      const samples = await getWritingSamples()
+      const featured = samples
+        .filter((sample) => sample.data.featured)
+        .slice(0, 4)
+        .map((sample) => ({ title: sample.data.title, href: writingHref(sample) }))
+      return { entry, count: plural(samples.length, 'sample', 'samples'), featured }
+    }
     const { primary, alsoShows } = await getCaseStudiesFor(entry.ability)
     return { entry, count: plural(primary.length + alsoShows.length, 'case study', 'case studies') }
   }),
@@ -31,8 +38,8 @@ const [lead] = ENTRY_POINTS
         secondary={{ label: PAGES.career.title, href: PAGES.career.href }}
         portrait={SITE.portrait}
       />
-      {tiles.map(({ entry, count }, i) => (
-        <EntryTile entry={entry} count={count} lead={i === 0} delay={60 + i * 40} />
+      {tiles.map(({ entry, count, featured }, i) => (
+        <EntryTile entry={entry} count={count} featured={featured} lead={i === 0} delay={60 + i * 40} />
       ))}
       <ContactTile
         href={LINKS.email}
@@ -52,7 +59,7 @@ const [lead] = ENTRY_POINTS
     border-radius: var(--tile-radius);
     box-shadow: 0 3px 8px hsl(var(--foreground) / 0.015);
   }
-  .home-bento :global(a.bento-tile:hover) {
+  .home-bento :global(:is(a.bento-tile, .entry-tile):hover) {
     transform: translateY(-3px);
     box-shadow: 0 14px 36px -20px hsl(var(--foreground) / 0.28);
   }

@@ -1,22 +1,28 @@
 ---
-/** One of the five home page entry points. The first one (`lead`) is larger. */
+/**
+ * One of the five home page entry points. The first one (`lead`) is larger.
+ * The heading's link is stretched over the whole tile, and any featured links
+ * sit above it.
+ */
 import { BentoTile } from '@terrazzo/portfolio'
-import { Icon } from '@terrazzo/ui'
+import { Icon, withBase } from '@terrazzo/ui'
 import type { EntryPoint } from '../data/home.ts'
 
 interface Props {
   entry: EntryPoint
   /** e.g. "3 case studies"; hidden when empty. */
   count?: string
+  /** Links listed under the description; hidden when empty. */
+  featured?: { title: string; href: string }[]
   lead?: boolean
   delay?: number
 }
 
-const { entry, count, lead = false, delay = 0 } = Astro.props
+const { entry, count, featured = [], lead = false, delay = 0 } = Astro.props
 ---
 
 <BentoTile
-  href={entry.href}
+  as="div"
   tile={lead ? 'lead' : 'entry'}
   delay={delay}
   class:list={[
@@ -28,9 +34,23 @@ const { entry, count, lead = false, delay = 0 } = Astro.props
     <Icon name={entry.icon} class="size-6" />
   </span>
   <h2 class:list={['mt-6 font-semibold tracking-tight text-balance', lead ? 'text-3xl' : 'text-xl']}>
-    {entry.label}
+    <a href={withBase(entry.href)} class="entry-link after:absolute after:inset-0 focus-visible:outline-none">
+      {entry.label}
+    </a>
   </h2>
   <p class="text-muted-foreground mt-2 text-sm leading-relaxed">{entry.description}</p>
+  {featured.length > 0 && (
+    <div class="mt-6">
+      <h3 class="bento-label">Featured</h3>
+      <ul class="divide-border mt-2 divide-y">
+        {featured.map(({ title, href }) => (
+          <li>
+            <a class="featured-link hover:text-primary relative z-10 block py-2.5 text-sm font-medium" href={withBase(href)}>{title}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
   <span class="mt-auto flex items-center justify-between gap-3 pt-6">
     <span class="bento-label">{count}</span>
     <span class="bento-arrow" aria-hidden="true">View <span>→</span></span>
@@ -41,5 +61,17 @@ const { entry, count, lead = false, delay = 0 } = Astro.props
   :global(.entry-tile) {
     background: hsl(var(--card));
     min-height: 220px;
+  }
+  :global(.entry-tile:has(.entry-link:focus-visible)) {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  .featured-link {
+    transition: color 0.2s ease;
+  }
+  .featured-link:focus-visible {
+    border-radius: 0.25rem;
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
   }
 </style>

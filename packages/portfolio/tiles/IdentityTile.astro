@@ -17,9 +17,9 @@ const {
 } = Astro.props
 const escape = (value: string) =>
   value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
-// One word per line, then an accent dot. Built as a string so no whitespace
-// sneaks in between the last word and the dot.
-const nameHtml = `${name.split(' ').map(escape).join('<br />')}<span>.</span>`
+// The name, then an accent dot. Built as a string so no whitespace sneaks in
+// between the last word and the dot.
+const nameHtml = `${escape(name)}<span>.</span>`
 ---
 
 <BentoTile
@@ -115,7 +115,6 @@ const nameHtml = `${name.split(' ').map(escape).join('<br />')}<span>.</span>`
     color: hsl(var(--muted-foreground));
     font-size: 1rem;
     line-height: 1.7;
-    max-width: 42ch;
   }
   .identity-actions {
     display: flex;
@@ -203,15 +202,17 @@ const nameHtml = `${name.split(' ').map(escape).join('<br />')}<span>.</span>`
     outline: 2px solid hsl(var(--primary));
     outline-offset: 4px;
   }
+  @media (min-width: 701px) {
+    .identity-description {
+      font-size: 1.125rem;
+    }
+  }
   @media (max-width: 700px) {
     .identity-copy {
       padding: 26px;
     }
     h1 {
       font-size: 2.75rem;
-    }
-    .identity-description {
-      max-width: none;
     }
     .identity-meta {
       padding: 20px 26px;
