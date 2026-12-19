@@ -1,0 +1,81 @@
+---
+title: User guide restructure
+summary: Moved a product user guide from audience-based sections to a process-based structure, enabling partners to find everything in one place and writers to save time by only maintaining one copy of content.
+year: 2025
+featured: false
+draft: true
+primary_ability: Information architecture
+also_shows:
+  - Content strategy
+project_type:
+  - Migration
+related:
+  - "[[Understand conditional content visibility]]"
+---
+
+## Context
+
+The *[Product 2]* user guide has about 400 articles and serves customers and several types of partners. The original structure was in place before I joined. Its top-level sections matched those audiences, partly because of what our documentation tool could do at the time.
+
+That worked for customers, who had one section to use. Partners had a harder time. They had to know which partner type they were before they could pick a section, and they were often unsure. They also had to visit three different sections to find everything they needed.
+
+To improve the partner experience, we started repeating content across the sections, which left writers manually maintaining up to three copies of the same article. As Document360 added features for single-sourcing content, I used them to replace copies where I could, but the content was still awkward to manage.
+
+## My role
+
+I led the migration from Document360 to Confluence, with Scroll Content Manager and Scroll Sites as add-ons, and redesigned the user guide's hierarchy, labels, and navigation as part of the move.
+
+## Approach and key decisions
+
+### Organize by process
+
+The new guide opens with introductory sections, then follows the order users work in: managing numbers, number features, plans, policies, each unified communications (UC) solution, call centers, and so on.
+
+We also considered matching the product's navigation. We chose a process-based structure because it was closer to how users actually move through the product.
+
+```mermaid
+flowchart TB
+  accTitle: User guide structure before and after
+  accDescr: Before, the user guide split into three audience sections, and each section held its own copy of the same topics. After, the guide has one set of sections in the order users work, and each topic is one article with conditional content for each audience.
+
+  subgraph before[Before: organized by audience]
+    g1[User guide] --> a1[Customer section] --> t1[Managing numbers, own copy]
+    g1 --> a2[Partner tier A section] --> t2[Managing numbers, own copy]
+    g1 --> a3[Partner tier B section] --> t3[Managing numbers, own copy]
+  end
+
+  subgraph after[After: organized by process, one article per topic]
+    direction LR
+    p0[Introduction] --> p1[Managing numbers] --> p2[Number features] --> p3[Plans] --> p4[UC solutions]
+  end
+
+  before ~~~ after
+```
+
+The diagram is simplified and shows only some of the sections.
+
+### Keep one article for every audience
+
+Each topic and process now has one article. Content that only applies to some audiences sits in conditional blocks, so readers see content appropriate for them in one place. This was new for SMEs and support staff, so I wrote [a short explanation of how it works](<../writing/Understand conditional content visibility.md>).
+
+### Use labels to connect related content
+
+An article can only live in one section, but many topics across sections relate to one another. For example, integrations have their own section, and each integration also applies to certain UC solutions. We label each integration with the solutions it works with, and macros use those labels to list it on the matching UC solution pages.
+
+The labels help users find related content, and writers don't have to maintain those links by hand.
+
+### Work through a tool limit
+
+At first, Scroll Sites could only display macros that filtered by two labels or fewer. I submitted a feature request to support more, and the vendor added it a few months later.
+
+## Outcome
+
+- SMEs reported fewer tickets, particularly from partners, because everything on a topic was in one place.
+- Employees had fewer questions about where content lived.
+- Writers no longer kept separate copies of an article for each audience.
+- Content creation and updates were faster during releases because we only had to update one place.
+
+## Artifacts
+
+- Before-and-after structure diagram (above)
+- [Understand conditional content visibility](<../writing/Understand conditional content visibility.md>), the overview I wrote for internal staff
