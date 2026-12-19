@@ -1,0 +1,13 @@
+---
+/** A slim notice below the header on every page. Set in config.ts; hidden while BANNER.text is empty. */
+import { BANNER } from '../config.ts'
+---
+
+{BANNER.text && (
+  <aside aria-label="Site notice" class="bg-muted border-border w-full border-b">
+    <div class="mx-auto w-full max-w-6xl px-3 py-2 text-sm sm:px-4 sm:text-center sm:text-balance md:px-6">
+      <span class="bento-label text-primary block sm:mr-2 sm:inline">{BANNER.label}</span>
+      <span>{BANNER.text}</span>
+    </div>
+  </aside>
+)}

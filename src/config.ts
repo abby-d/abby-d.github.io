@@ -35,6 +35,12 @@ export const SOCIALS = [{ label: 'LinkedIn', href: LINKS.linkedin }]
  */
 export const RESUME = { label: 'Résumé', href: '' }
 
+/** Notice below the header on every page. Leave `text` empty ('') to hide the banner. */
+export const BANNER = {
+  label: 'Under construction',
+  text: "I'm redesigning my site, polishing old samples, and adding new ones. Check back often for new work.",
+}
+
 /** Small label above the title on each ability page. */
 export const ABILITY_PAGE_LABEL = 'Case studies'
 
