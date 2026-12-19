@@ -38,6 +38,7 @@ export const AUDIENCES = [
   'Customer admins',
   'Partner tier A',
   'Partner tier B',
+  'Partner tier C',
   'Internal staff',
   'Developers',
   'Writers',

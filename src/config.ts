@@ -1,6 +1,5 @@
 /**
  * Site-wide settings: who you are, where to find you, and page copy.
- * Placeholders for now; replace them before publishing.
  */
 
 export const SITE = {
@@ -35,6 +34,9 @@ export const SOCIALS = [{ label: 'LinkedIn', href: LINKS.linkedin }]
  * public/ (e.g. '/resume.pdf') or a full URL.
  */
 export const RESUME = { label: 'Résumé', href: '' }
+
+/** Small label above the title on each ability page. */
+export const ABILITY_PAGE_LABEL = 'Case studies'
 
 /** Pages that aren't entry points or content entries. The header nav adds these after the entry points. */
 export const PAGES = {

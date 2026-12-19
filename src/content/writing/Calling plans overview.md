@@ -6,7 +6,7 @@ draft: true
 document_type:
   - Overview
 audience:
-  - Partner tier A
+  - Partner tier B
   - Internal staff
 year: 2026
 problem_solved: Partners had difficulty understanding calling plan types and nuances between them and how they related to other features within the product. I worked with an SME to detail the two calling plan types to ensure partners had the information they needed to determine which type they wanted to use. SMEs reported smoother onboarding processes with partners as a result.
@@ -19,7 +19,7 @@ pdf:
 
 Calling plans define how outbound calling capacity is packaged, displayed, ordered, and billed in *[Product 2]*.
 
-*[Partner tier A]* can use *[Company 2]*-supported calling plans or configure how the available plans display to your customers.
+*[Partner tier B]* can use *[Company 2]*-supported calling plans or configure how the available plans display to your customers.
 
 Use this article to understand the available calling plan types and how each plan affects ordering and billing.
 
@@ -102,12 +102,12 @@ Use the product catalog to manage calling plan names, descriptions, pricing, and
 
 ## Billing impact
 
-> [!variant-partner-a] *[partner tier A]*
-> ### How calling plans affect *[partner tier A]* billing
+> [!variant-partner-b] *[partner tier B]*
+> ### How calling plans affect *[partner tier B]* billing
 >
-> As the *[partner tier A]*, you are charged according to your agreement with *[Company 2]* regardless of which plan your customers choose. You decide how to bill your *[partner tier B]* and customers. You can bill customers more or less than the rate you pay *[Company 2]*, and you can offer different customer-facing price points for different plans. These customer-facing prices do not affect the rate *[Company 2]* charges you.
+> As the *[partner tier B]*, you are charged according to your agreement with *[Company 2]* regardless of which plan your customers choose. You decide how to bill your *[partner tier C]* and customers. You can bill customers more or less than the rate you pay *[Company 2]*, and you can offer different customer-facing price points for different plans. These customer-facing prices do not affect the rate *[Company 2]* charges you.
 
-### How *[partner tier C]* partners are billed
+### How *[partner tier A]* partners are billed
 
 *[Billing frequency and basis.]* *[When billing starts.]* *[What triggers billing.]*
 
