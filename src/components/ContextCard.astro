@@ -1,0 +1,81 @@
+---
+/**
+ * The card of context details under the title of a case study or writing
+ * sample: a top row of labels and values, then any text sections passed in the
+ * default slot, below a divider. Items with no values are left out, and so is
+ * the divider when there are no sections.
+ */
+import { withBase } from '@terrazzo/ui'
+
+type Value = string | { label: string; href: string }
+interface Props {
+  /** The card's aria-label. */
+  label: string
+  /** Values are comma-separated, or pills with `pills`. Values with an href become links. */
+  items: { label: string; values: readonly Value[]; pills?: boolean }[]
+}
+
+const { label, items } = Astro.props
+const shown = items.filter((item) => item.values.length > 0)
+// Rendered here because a slot whose sections are all hidden still counts as filled.
+const sections = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim() : ''
+---
+
+<section class="context-card mt-6 max-w-3xl p-5 sm:p-6" aria-label={label}>
+  <dl class="flex flex-wrap gap-x-10 gap-y-4">
+    {shown.map((item) => (
+      <div>
+        <dt class="bento-label">{item.label}</dt>
+        {item.pills ? (
+          <dd class="mt-1.5">
+            <ul class="flex flex-wrap gap-1.5">
+              {item.values.map((value) =>
+                typeof value === 'string' ? (
+                  <li class="pill">{value}</li>
+                ) : (
+                  <li><a class="pill" href={withBase(value.href)}>{value.label}</a></li>
+                ),
+              )}
+            </ul>
+          </dd>
+        ) : (
+          <dd class="mt-1.5 text-sm">
+            {item.values.map((value, i) => (
+              <>{i > 0 && ', '}{typeof value === 'string' ? value : <a class="link" href={withBase(value.href)}>{value.label}</a>}</>
+            ))}
+          </dd>
+        )}
+      </div>
+    ))}
+  </dl>
+
+  {sections && (
+    <div class="border-border mt-5 space-y-5 border-t pt-5 text-sm leading-relaxed">
+      <Fragment set:html={sections} />
+    </div>
+  )}
+</section>
+
+<style>
+  .context-card {
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--tile-radius, 0.75rem);
+    background: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+  }
+  /* Same pill as the audience variant callouts (see styles.css), so readers can match them. */
+  .pill {
+    display: block;
+    border: 1px solid rgb(156, 163, 175);
+    border-radius: 999px;
+    background: rgba(156, 163, 175, 0.15);
+    padding: 0.05em 0.7em;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+  }
+  a.pill:hover {
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary));
+  }
+</style>

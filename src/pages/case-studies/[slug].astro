@@ -4,8 +4,8 @@ import { render } from 'astro:content'
 import { Mermaid, TocInline } from '@terrazzo/blog'
 import { withBase } from '@terrazzo/ui'
 import CardGrid from '../../components/CardGrid.astro'
+import ContextCard from '../../components/ContextCard.astro'
 import ItemCard from '../../components/ItemCard.astro'
-import MetaList from '../../components/MetaList.astro'
 import PageLayout from '../../layouts/PageLayout.astro'
 import { abilityPage } from '../../data/home.ts'
 import { getCaseStudies, getRelatedWriting, type CaseStudy } from '../../lib/content.ts'
@@ -32,11 +32,11 @@ const toc = headings
   <Fragment slot="header">
     <a class="bento-label hover:text-primary" href={withBase(primary.href)}>← {primary.label}</a>
     <h1 class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h1>
-    <p class="text-muted-foreground mt-3 max-w-2xl text-lg">{summary}</p>
     {entry.data.draft && <p class="text-draft mt-3 font-mono text-xs uppercase">Draft: hidden on the live site</p>}
-    <MetaList
+    <ContextCard
+      label="About this case study"
       items={[
-        { label: 'Company', values: company ? [company] : [] },
+        { label: 'Project type', values: project_type },
         { label: 'Year', values: [String(year)] },
         {
           label: 'Shows',
@@ -44,10 +44,16 @@ const toc = headings
             label: ability,
             href: abilityPage(ability).href,
           })),
+          pills: true,
         },
-        { label: 'Project type', values: project_type },
+        { label: 'Company', values: company ? [company] : [] },
       ]}
-    />
+    >
+      <div>
+        <h2 class="bento-label">Summary</h2>
+        <p class="mt-1.5">{summary}</p>
+      </div>
+    </ContextCard>
   </Fragment>
 
   <div class="max-w-3xl space-y-8">
