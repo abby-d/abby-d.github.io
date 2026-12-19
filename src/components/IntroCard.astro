@@ -1,13 +1,14 @@
 ---
 /**
  * The intro card under a writing sample's title: document type, audience and
- * year, then the problem solved, constraints and what to notice. Empty parts
- * are left out.
+ * year, then the summary (labeled "Purpose"), problem solved, constraints and
+ * what to notice. The summary always shows; other empty parts are left out.
  */
 import type { Audience } from '../data/taxonomy.ts'
 import { sortAudiences } from '../lib/cards.ts'
 
 interface Props {
+  summary: string
   documentType: readonly string[]
   audience: readonly Audience[]
   year?: number
@@ -16,7 +17,7 @@ interface Props {
   whatToNotice?: string
 }
 
-const { documentType, audience, year, problemSolved, constraints = [], whatToNotice } = Astro.props
+const { summary, documentType, audience, year, problemSolved, constraints = [], whatToNotice } = Astro.props
 const audiences = sortAudiences(audience)
 ---
 
@@ -46,30 +47,32 @@ const audiences = sortAudiences(audience)
     )}
   </dl>
 
-  {(problemSolved || constraints.length > 0 || whatToNotice) && (
-    <div class="border-border mt-5 space-y-5 border-t pt-5 text-sm leading-relaxed">
-      {problemSolved && (
-        <div>
-          <h2 class="bento-label">Problem solved</h2>
-          <p class="mt-1.5">{problemSolved}</p>
-        </div>
-      )}
-      {constraints.length > 0 && (
-        <div>
-          <h2 class="bento-label">Constraints</h2>
-          <ul class="mt-1.5 list-disc space-y-1 ps-5 marker:text-muted-foreground">
-            {constraints.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
-      )}
-      {whatToNotice && (
-        <div>
-          <h2 class="bento-label">What to notice</h2>
-          <p class="mt-1.5">{whatToNotice}</p>
-        </div>
-      )}
+  <div class="border-border mt-5 space-y-5 border-t pt-5 text-sm leading-relaxed">
+    <div>
+      <h2 class="bento-label">Purpose</h2>
+      <p class="mt-1.5">{summary}</p>
     </div>
-  )}
+    {problemSolved && (
+      <div>
+        <h2 class="bento-label">Problem solved</h2>
+        <p class="mt-1.5">{problemSolved}</p>
+      </div>
+    )}
+    {constraints.length > 0 && (
+      <div>
+        <h2 class="bento-label">Constraints</h2>
+        <ul class="mt-1.5 list-disc space-y-1 ps-5 marker:text-muted-foreground">
+          {constraints.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    )}
+    {whatToNotice && (
+      <div>
+        <h2 class="bento-label">What to notice</h2>
+        <p class="mt-1.5">{whatToNotice}</p>
+      </div>
+    )}
+  </div>
 </section>
 
 <style>
