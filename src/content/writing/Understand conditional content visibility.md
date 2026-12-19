@@ -2,7 +2,7 @@
 title: Understand conditional content visibility
 summary: Reference resource for internal staff to understand a new content structure and which audiences could see which content.
 featured: false
-draft: true
+draft: false
 document_type:
   - Overview
 audience:
@@ -10,9 +10,9 @@ audience:
   - Writers
   - SMEs
 year: 2025
-problem_solved: We restructured our content after migrating from Document360 to Confluence with Scroll Content Manager. Previously our content was categorized by audience hierarchy. After migrating, we used a process-based structure with conditional audience content blocks to align with user expectations. This required some relearning of content structure for SMEs and customer support.
+problem_solved: We restructured our content after migrating from Document360 to Confluence with Scroll Content Manager. Previously our content was categorized based on audience hierarchy. After migrating, we used a process-based structure with conditional audience content blocks to align with user expectations. This required some relearning of content structure for SMEs and customer support staff.
 constraints: []
-what_to_notice: "How the page supports people through a change: it explains the new structure to staff used to the old structure, sets expectations for what each audience can see, and shows how we used the tools available to improve the user experience."
+what_to_notice: "How the page supports people through a change: it explains the new structure to staff used to the old structure, sets expectations for what each audience can see, and shows how we used the tools available to improve the user experience while reducing maintenance for writers."
 related_case_study: "[[User guide restructure]]"
 pdf:
 ---
@@ -30,7 +30,7 @@ Our audiences are:
 
 ## How it works
 
-You no longer need separate pages for each audience. One page can serve all audiences and visibility is controlled by page labels and conditional blocks.
+You no longer need separate pages for each audience. One page can serve all audiences, and visibility is controlled by page labels and conditional blocks.
 
 - **Page-level visibility:** Look at the label at the **bottom of the page**. This tells you the default audience (such as “Customer”).
 - **Block-level visibility:** Some sections have labeled content blocks. Look at the **label at the top of the block** to know who it’s visible to.

@@ -3,7 +3,7 @@ title: User guide restructure
 summary: Moved a product user guide from audience-based sections to a process-based structure, enabling partners to find everything in one place and writers to save time by only maintaining one copy of content.
 year: 2025
 featured: false
-draft: true
+draft: false
 primary_ability: Information architecture
 also_shows:
   - Content strategy
@@ -19,7 +19,7 @@ The *[Product 2]* user guide has about 400 articles and serves customers and sev
 
 That worked for customers, who had one section to use. Partners had a harder time. They had to know which partner type they were before they could pick a section, and they were often unsure. They also had to visit three different sections to find everything they needed.
 
-To improve the partner experience, we started repeating content across the sections, which left writers manually maintaining up to three copies of the same article. As Document360 added features for single-sourcing content, I used them to replace copies where I could, but the content was still awkward to manage.
+To improve the partner experience based on repeated feedback, we started copying content across sections so partners could see everything in one place. Several partners told us they didn't want to follow links between pages. The copies left writers manually maintaining up to three versions of the same article. As Document360 added features for single-sourcing content, we replaced the manual copies with snippets, but the content was still awkward to manage.
 
 ## My role
 
@@ -57,17 +57,17 @@ The diagrams are simplified and show only some of the sections.
 
 ### Keep one article for every audience
 
-Each topic and process now has one article. Content that only applies to some audiences sits in conditional blocks, so readers see content appropriate for them in one place. This was new for SMEs and support staff, so I wrote [a short explanation of how it works](<../writing/Understand conditional content visibility.md>).
+Each topic and process now has one article. We used conditional content blocks to segment content by audience, so that on the published help site, audiences only saw content relevant to them. This enabled partner-level audiences in the hierarchy to see their content plus relevant customer content in one place. This was new for SMEs and support staff, so I wrote [a short explanation of how it works](<../writing/Understand conditional content visibility.md>).
 
 ### Use labels to connect related content
 
-An article can only live in one section, but many topics across sections relate to one another. For example, integrations have their own section, and each integration also applies to certain UC solutions. We label each integration with the solutions it works with, and macros use those labels to list it on the matching UC solution pages.
+An article can only live in one section, but many topics across sections relate to one another. For example, integrations have their own section, and each integration also applies to certain UC solutions. To connect these topics for users, we labeled each integration with the applicable solutions and used Confluence's "Filter by label" macro to list relevant integration articles on the matching UC solution pages.
 
-The labels help users find related content, and writers don't have to maintain those links by hand.
+The labels helped users find related content and removed a manual maintenance item for writers.
 
-### Work through a tool limit
+### Temporary tool limit
 
-At first, Scroll Sites could only display macros that filtered by two labels or fewer. I submitted a feature request to support more, and the vendor added it a few months later.
+At first, Scroll Sites could only display macros that filtered by two labels or fewer. Our label structure was designed to be modular so that we could combine multiple labels to filter for the precise content we wanted to include on any given page. To work around the limitation, we added new, temporary labels that combined the labels we wanted to target. I submitted a feature request to support additional labels, and the vendor added it a few months later.  
 
 ## Outcome
 
