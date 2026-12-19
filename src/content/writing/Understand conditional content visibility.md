@@ -10,7 +10,7 @@ audience:
   - Writers
   - SMEs
 year: 2025
-problem_solved: We restructured our content after migrating from Document360 to Confluence with Scroll Content Manager. Previously we had content hierarchies based on audience. After migrating, we used a process-based structure to align with user expectations. We had tools to keep all relevant audience content in one place but make it conditional based on who was allowed to see what. This required some relearning of content structure for SMEs and customer support.
+problem_solved: We restructured our content after migrating from Document360 to Confluence with Scroll Content Manager. Previously our content was categorized by audience hierarchy. After migrating, we used a process-based structure with conditional audience content blocks to align with user expectations. This required some relearning of content structure for SMEs and customer support.
 constraints: []
 what_to_notice: "How the page supports people through a change: it explains the new structure to staff used to the old structure, sets expectations for what each audience can see, and shows how we used the tools available to improve the user experience."
 related_case_study: "[[User guide restructure]]"
