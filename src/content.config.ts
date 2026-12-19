@@ -52,7 +52,7 @@ const case_studies = defineCollection({
     .object({
       title: z.string(),
       summary: z.string().max(240),
-      company: z.string(),
+      company: optional(z.string()),
       year: z.number().int().min(1990).max(2100),
       featured: z.boolean().default(false),
       /** Drafts show in the dev server only. */

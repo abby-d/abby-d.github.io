@@ -14,7 +14,8 @@
  * `.obsidian/` are never read. A trailing ` - shareable` is dropped from the
  * file name, and links to the old name are rewritten.
  *
- * The copy has Obsidian comments (`%%…%%`) and the `repo` property removed.
+ * The copy has Obsidian comments (`%%…%%`) and the `repo` and `company`
+ * properties removed.
  * A note that still has `==highlight==` marks, or an unclosed `%%`, is blocked.
  * Local images the note links to, and a writing sample's `pdf`, are copied too.
  *
@@ -60,6 +61,8 @@ const VAULT = resolve(
 /** Vault folders that hold publishable notes; the repo uses the same names. */
 const FOLDERS = ['writing', 'case-studies']
 const PDF_FOLDER = 'writing/files'
+/** Properties that stay in the vault; removed from the repo copy. */
+const VAULT_ONLY = ['repo', 'company']
 
 const toPosix = (p) => p.split(sep).join('/')
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
@@ -350,7 +353,7 @@ function main() {
       continue
     }
 
-    const text = fixWikilinks(removeProperty(head, 'repo')) + fixBodyLinks(cleanBody)
+    const text = fixWikilinks(VAULT_ONLY.reduce(removeProperty, head)) + fixBodyLinks(cleanBody)
     note.clean = text
     want(note.target, Buffer.from(text, 'utf8'), note.source, 'note')
 

@@ -11,7 +11,7 @@ export function caseStudyCard(entry: CaseStudy) {
     href: caseStudyHref(entry),
     title,
     summary,
-    eyebrow: `${company} · ${year}`,
+    eyebrow: [company, year].filter(Boolean).join(' · '),
     tags: project_type,
     featured,
     draft,

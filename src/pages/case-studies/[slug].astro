@@ -36,7 +36,7 @@ const toc = headings
     {entry.data.draft && <p class="text-draft mt-3 font-mono text-xs uppercase">Draft: hidden on the live site</p>}
     <MetaList
       items={[
-        { label: 'Company', values: [company] },
+        { label: 'Company', values: company ? [company] : [] },
         { label: 'Year', values: [String(year)] },
         {
           label: 'Shows',
