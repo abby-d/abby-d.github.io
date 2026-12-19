@@ -3,7 +3,7 @@ import type { Ability } from './taxonomy.ts'
 
 /** The intro at the top of the home page. */
 export const INTRO = {
-  eyebrow: 'Technical writer | Information architect',
+  eyebrow: 'Senior technical writer | Information architect',
   statement:
     "I've spent 10+ years writing and structuring technical content for logistics and telecom software, for customers, partners, and internal teams. I build the standards, structures, and processes that keep documentation and microcopy accurate as products and teams change.",
 }

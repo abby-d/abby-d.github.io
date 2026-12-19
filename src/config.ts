@@ -9,7 +9,7 @@ export const SITE = {
     'Technical writing & knowledge management portfolio: writing samples and case studies in project management, information architecture, content strategy, and process improvement.',
   /** Default author in structured data. */
   author: 'Abby Dong',
-  jobTitle: 'Technical Writer',
+  jobTitle: 'Senior Technical Writer',
   /** Letter in the header badge. */
   monogram: 'A',
   /** Letters on generated share images. */
