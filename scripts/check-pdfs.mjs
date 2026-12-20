@@ -7,7 +7,7 @@
  * Producer), the XMP metadata block, and any text that looks like a file path
  * or an email address, including inside compressed streams.
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { inflateSync } from 'node:zlib'
 
@@ -52,7 +52,8 @@ function decode(value) {
   return value.slice(1, -1).replace(/\\([()\\])/g, '$1')
 }
 
-const files = readdirSync(DIR).filter((f) => f.toLowerCase().endsWith('.pdf'))
+// Git doesn't keep empty folders, so DIR is missing when there are no PDFs.
+const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.toLowerCase().endsWith('.pdf')) : []
 if (files.length === 0) console.log(`No PDFs in ${DIR}/`)
 
 for (const file of files) {
