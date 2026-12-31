@@ -27,12 +27,14 @@ export type Role = {
   company: string
   companyUrl?: string
   title: string
-  /** `YYYY-MM`; the timeline shows the year. */
+  /** `YYYY` or `YYYY-MM`; the timeline shows the year. */
   start: string
-  /** Leave out for a current role. */
+  /** `YYYY` or `YYYY-MM`. Leave out for a current role. */
   end?: string
   type?: string
   summary?: string
+  /** Bullets right under the summary. */
+  items?: string[]
   sections?: RoleSection[]
   skills?: string[]
   /** Start collapsed instead of open. */

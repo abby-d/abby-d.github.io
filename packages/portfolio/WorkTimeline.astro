@@ -1,7 +1,7 @@
 ---
 /**
- * Roles grouped by company. Roles with a summary or sections expand and
- * collapse with <details>.
+ * Roles grouped by company. Roles with a summary, items, or sections
+ * expand and collapse with <details>.
  */
 import { Icon } from '@terrazzo/ui'
 import type { Role } from './types.ts'
@@ -57,7 +57,11 @@ for (const role of roles) {
 
       <div class="relative space-y-8">
         {roles.map((role) => {
-          const hasDetail = Boolean(role.summary || role.sections?.length)
+          const hasDetail = Boolean(
+            role.summary || role.items?.length || role.sections?.length,
+          )
+          const startYear = role.start.slice(0, 4)
+          const endYear = role.end ? role.end.slice(0, 4) : 'Present'
           const head = (
             <>
               <div class="relative z-1 mb-1 flex items-start gap-3 text-base">
@@ -96,9 +100,13 @@ for (const role of roles) {
                 <div>
                   <dt class="sr-only">Employment period</dt>
                   <dd class="flex items-center gap-0.5 tabular-nums">
-                    <span>{role.start.slice(0, 4)}</span>
-                    <span class="font-mono">-</span>
-                    <span>{role.end ? role.end.slice(0, 4) : 'Present'}</span>
+                    <span>{startYear}</span>
+                    {endYear !== startYear && (
+                      <>
+                        <span class="font-mono">-</span>
+                        <span>{endYear}</span>
+                      </>
+                    )}
                   </dd>
                 </div>
               </dl>
@@ -115,6 +123,13 @@ for (const role of roles) {
                   <div class="pt-2 pl-9 text-[0.95rem] leading-relaxed">
                     {role.summary && (
                       <p class="text-foreground/80">{role.summary}</p>
+                    )}
+                    {role.items && role.items.length > 0 && (
+                      <ul class="text-foreground/80 mt-2 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
+                        {role.items.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
                     )}
                     {role.sections?.map((section) => (
                       <section class="mt-4">

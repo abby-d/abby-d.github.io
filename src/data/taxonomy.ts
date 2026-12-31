@@ -36,6 +36,7 @@ export const DOCUMENT_TYPES = [
 export const AUDIENCES = [
   'End users',
   'Customer admins',
+  'Partners',
   'Partner tier A',
   'Partner tier B',
   'Partner tier C',

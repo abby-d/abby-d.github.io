@@ -2,7 +2,7 @@
 import { WorkTimeline } from '@terrazzo/portfolio'
 import PageLayout from '../layouts/PageLayout.astro'
 import { PAGES } from '../config.ts'
-import { ROLES } from '../data/career.ts'
+import { EDUCATION, ROLES } from '../data/career.ts'
 
 const page = PAGES.career
 ---
@@ -16,5 +16,17 @@ const page = PAGES.career
   <section aria-labelledby="experience-heading" class="max-w-3xl">
     <h2 id="experience-heading" class="mb-2 text-2xl font-semibold tracking-tight">Experience</h2>
     <WorkTimeline roles={ROLES} />
+  </section>
+
+  <section aria-labelledby="education-heading" class="mt-8 max-w-3xl">
+    <h2 id="education-heading" class="mb-2 text-2xl font-semibold tracking-tight">Education</h2>
+    <ul class="divide-border/70 border-border/70 divide-y border-t">
+      {EDUCATION.map(({ degree, school, year }) => (
+        <li class="py-4">
+          <p class="font-medium">{degree}</p>
+          <p class="text-muted-foreground mt-1 text-sm">{school}, {year}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 </PageLayout>

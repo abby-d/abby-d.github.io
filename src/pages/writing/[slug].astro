@@ -8,10 +8,12 @@ import { buttonClass, withBase } from '@terrazzo/ui'
 import CardGrid from '../../components/CardGrid.astro'
 import ItemCard from '../../components/ItemCard.astro'
 import IntroCard from '../../components/IntroCard.astro'
+import PlaceholderNote from '../../components/PlaceholderNote.astro'
 import PageLayout from '../../layouts/PageLayout.astro'
 import { PDF_DIR } from '../../content.config.ts'
 import { getRelatedCaseStudies, getWritingSamples, pdfUrl, type WritingSample } from '../../lib/content.ts'
 import { caseStudyCard } from '../../lib/cards.ts'
+import { usesPlaceholders } from '../../lib/placeholders.ts'
 
 export const getStaticPaths = (async () =>
   (await getWritingSamples()).map((entry) => ({
@@ -41,6 +43,7 @@ const pdfSize = pdf ? Math.max(1, Math.round(statSync(resolve(PDF_DIR, pdf)).siz
       constraints={constraints}
       whatToNotice={what_to_notice}
     />
+    {usesPlaceholders(entry.body) && <PlaceholderNote />}
     {pdf && (
       <a class:list={[buttonClass(), 'mt-6']} href={pdfUrl(pdf)} target="_blank" rel="noopener">
         Open the PDF <span class="font-normal">({pdfSize} KB)</span>

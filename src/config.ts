@@ -30,8 +30,9 @@ export const LINKS = {
 export const SOCIALS = [{ label: 'LinkedIn', href: LINKS.linkedin }]
 
 /**
- * Résumé link in the header. Hidden while `href` is empty. Use a file under
- * public/ (e.g. '/resume.pdf') or a full URL.
+ * Résumé link in the header. Hidden while `href` is empty, which is on purpose:
+ * the Career page is the web résumé. To show the link, use a file under public/
+ * (e.g. '/resume.pdf') or a full URL.
  */
 export const RESUME = { label: 'Résumé', href: '' }
 

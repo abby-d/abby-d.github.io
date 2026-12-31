@@ -6,10 +6,12 @@ import { withBase } from '@terrazzo/ui'
 import CardGrid from '../../components/CardGrid.astro'
 import ContextCard from '../../components/ContextCard.astro'
 import ItemCard from '../../components/ItemCard.astro'
+import PlaceholderNote from '../../components/PlaceholderNote.astro'
 import PageLayout from '../../layouts/PageLayout.astro'
 import { abilityPage } from '../../data/home.ts'
 import { getCaseStudies, getRelatedWriting, type CaseStudy } from '../../lib/content.ts'
 import { writingCard } from '../../lib/cards.ts'
+import { usesPlaceholders } from '../../lib/placeholders.ts'
 
 export const getStaticPaths = (async () =>
   (await getCaseStudies()).map((entry) => ({
@@ -54,6 +56,7 @@ const toc = headings
         <p class="mt-1.5">{summary}</p>
       </div>
     </ContextCard>
+    {usesPlaceholders(entry.body) && <PlaceholderNote />}
   </Fragment>
 
   <div class="max-w-3xl space-y-8">
