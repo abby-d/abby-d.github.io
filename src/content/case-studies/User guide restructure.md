@@ -15,11 +15,11 @@ related:
 
 ## Context
 
-The *[Product 2]* user guide has about 400 articles and serves customers and several types of partners. The original structure was in place before I joined. Its top-level sections matched those audiences, partly because of what our documentation tool could do at the time.
+The *[Product 2]* user guide has about 400 articles and serves customers and several types of partners. The original structure was in place before I joined. It grouped content by partner level to control permissions, partly because of what our documentation tool could do at the time.
 
-That worked for customers, who had one section to use. Partners had a harder time. They had to know which partner type they were before they could pick a section, and they were often unsure. They also had to visit three different sections to find everything they needed.
+That worked for customers, who had one section to use. Partners had a harder time. They had to know which partner type they were before they could pick a section, and they were often unsure. They also had to visit three different sections to find all the information they needed.
 
-To improve the partner experience based on repeated feedback, we started copying content across sections so partners could see everything in one place. Several partners told us they didn't want to follow links between pages. The copies left writers manually maintaining up to three versions of the same article. As Document360 added features for single-sourcing content, we replaced the manual copies with snippets, but the content was still awkward to manage.
+Several partners told us they didn't want to follow links between pages and that instead they want to see all relevant content in one place. To improve the partner experience based on repeated feedback, we started copying content across sections so partners could see everything in one place. The copies left writers manually maintaining up to three versions of the same article. As Document360 added features for single-sourcing content, we replaced the manual copies with snippets, but the content was still awkward to manage.
 
 ## My role
 

@@ -5,7 +5,7 @@ import type { Ability } from './taxonomy.ts'
 export const INTRO = {
   eyebrow: 'Senior technical writer | Information architect',
   statement:
-    "I've spent 10+ years writing and structuring technical content for logistics and telecom software, for customers, partners, and internal teams. I build the standards, structures, and processes that keep documentation and microcopy accurate as products and teams change.",
+    "I've spent 10+ years writing and structuring technical content for logistics and telecom software, for customers, partners, and internal teams. I build strategies, standards, structures, and processes that keep documentation and microcopy accurate as products and teams change.",
 }
 
 export type EntryPoint = {

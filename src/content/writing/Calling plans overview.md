@@ -1,7 +1,7 @@
 ---
 title: Calling plans overview
 summary: Overview article on calling plan types and how each affects ordering and billing, with conditional content for partners and internal staff.
-featured: false
+featured: true
 draft: true
 document_type:
   - Overview
@@ -117,8 +117,9 @@ For more information about invoices, contact your partner billing team.
 
 Configuring calling plans is important for billing customers correctly and for controlling how calling plans display to customers during ordering. Select the plan type that fits the model you sell:
 
-- **Individual or per-user model:** *[Plan Type 2]*.
 - **Shared-capacity model:** *[Plan Type 1]*.
+- **Individual or per-user model:** *[Plan Type 2]*.
+
 
 ### What if I do not want to set a price for my calling plan?
 
