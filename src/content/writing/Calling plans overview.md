@@ -2,7 +2,7 @@
 title: Calling plans overview
 summary: Overview article on calling plan types and how each affects ordering and billing, with conditional content for partners and internal staff.
 featured: true
-draft: true
+draft: false
 document_type:
   - Overview
 audience:
@@ -45,7 +45,7 @@ Your selection affects the number of concurrent outbound calls your customers ca
 
 ### *[Plan Type 1]*
 
-A call path determines how many outbound calls can be made at the same time. *[Plan Type 1]* are shared across all numbers associated with the plan.
+A *[Plan Type 1 segment]* determines how many outbound calls can be made at the same time. *[Plan Type 1]* are shared across all numbers associated with the plan.
 
 **Example:** If you have 10 *[Plan Type 1]* with 100 numbers, you can make a maximum of 10 simultaneous outbound calls using any combination of those 100 numbers.
 
@@ -53,13 +53,13 @@ A call path determines how many outbound calls can be made at the same time. *[P
 
 #### Requirements
 
-*[Business rule redacted.]* If you select *[Plan Type 1]*, you or your customer should monitor [CDRs](#) or [*\[Usage Reports\]*](#) to make sure the customer is not reaching the available concurrent call limit.
+*[Business rule redacted.]* If you select *[Plan Type 1]*, you or your customer should monitor [CDRs](#) or the [*\[Usage Reports\]*](#) to make sure the customer is not reaching the available concurrent call limit.
 
 #### Ordering additional *[Plan Type 1]*
 
 *[Plan Type 1]* require manual monitoring through reporting and should be updated as needed. You can order additional *[Plan Type 1]* by themselves or when ordering new numbers for a site.
 
-To determine whether you need to increase *[Plan Type 1]*, use [CDRs](#) or [*\[Usage Reports\]*](#) feature to review concurrent call usage. If usage is approaching the *[Plan Type 1]* limit, consider increasing the number of *[Plan Type 1]*.
+To determine whether you need to increase *[Plan Type 1]*, use [CDRs](#) or the [*\[Usage Reports\]*](#) feature to review concurrent call usage. If usage is approaching the *[Plan Type 1]* limit, consider increasing the number of *[Plan Type 1]*.
 
 > [!variant-employee] Employee
 > > [!employees-only] Employees only

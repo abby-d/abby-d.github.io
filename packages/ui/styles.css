@@ -242,6 +242,15 @@
     text-decoration-color: hsl(var(--primary));
   }
 
+  /* Placeholder links (see rehype-inactive-links.ts): same look, no hover change. */
+  .prose .inactive-link {
+    cursor: not-allowed;
+  }
+
+  .prose .inactive-link:hover {
+    text-decoration-color: hsl(var(--primary) / 0.45);
+  }
+
   .prose :where(strong):not(:where(.not-prose, .not-prose *)) {
     color: hsl(var(--foreground));
     font-weight: 600;

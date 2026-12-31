@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap'
 import { unified } from '@astrojs/markdown-remark'
 import tailwindcss from '@tailwindcss/vite'
 import { rehypeLinksNewTab, rehypeMermaidPre } from './packages/blog/rehype.ts'
+import { rehypeInactiveLinks } from './src/plugins/rehype-inactive-links.ts'
 import { remarkCallouts } from './src/plugins/remark-callouts.ts'
 import { remarkMdLinks } from './src/plugins/remark-md-links.ts'
 
@@ -16,7 +17,9 @@ export default defineConfig({
     syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },
     processor: unified({
       remarkPlugins: [remarkMdLinks, remarkCallouts],
-      rehypePlugins: [rehypeMermaidPre, rehypeLinksNewTab],
+      // rehypeInactiveLinks turns `[text](#)`, a link to a page that can't be shared,
+      // into a link that looks the same but does nothing when clicked.
+      rehypePlugins: [rehypeMermaidPre, rehypeLinksNewTab, rehypeInactiveLinks],
     }),
   },
   vite: {

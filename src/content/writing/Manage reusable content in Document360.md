@@ -2,7 +2,7 @@
 title: Manage reusable content in Document360
 summary: Standards for when to use tags, variables, snippets, and glossary terms in Document360, written for SMEs and future writers when I was the company's first technical writer.
 featured: false
-draft: true
+draft: false
 document_type:
   - Style guide
 audience:
@@ -31,20 +31,20 @@ If authors (SME roles) need a new piece of reusable content, they cannot add it 
 
 Tags provide an additional layer of categorization that groups content across categories to help users find related information. Tags must strike a balance between being broad enough to apply to multiple articles and specific enough to gather relevant related content across hierarchies.
 
-**Note**: Ignore the options provided by the tag auto-suggestions at time of publishing. These suggestions are usually too specific to the article to be useful across multiple pages.
+**Note**: Ignore the options provided by the tag auto-suggestions when you publish. These suggestions are usually too specific to the article to be useful across multiple pages.
 
 #### What should be a tag
 - **Process names** that are not standalone pages or categories. 
   Example: `manage-numbers` is a process that applies to actions across pages and categories.
-- **Product names** - such as `Microsoft Teams`, `Zoom Phone`, `Webex Calling`.
-- **Configuration types** - such as options for Microsoft Teams: `Direct Routing`, `Operator Connect`.
+- **Product names**: such as `Microsoft Teams`, `Zoom Phone`, `Webex Calling`.
+- **Configuration types**: such as options for Microsoft Teams: `Direct Routing`, `Operator Connect`.
 
 #### What should not be a tag
 
 - Anything that is specific to one article or would only return one or two articles.
 - Anything that would return hundreds of articles.
-- Category names - If an article has a category, don't reuse the category name as a tag.
-- Alternative search terms - don't use tags as a catch-all for alternative search terms.
+- Category names: If an article has a category, don't reuse the category name as a tag.
+- Alternative search terms: don't use tags as a catch-all for alternative search terms.
 
 #### Tagging best practices
 
@@ -56,7 +56,7 @@ Learn how to [add tags](https://docs.document360.com/docs/article-tags).
 
 ### Variables
 
-Variables are short-form content (example: `{{variable.Support email}}`) that allows the content to be changed or updated at any time across every location that variable is used. Variables can be used inline.
+Variables are short-form content (example: `{{variable.Support email}}`) that you can update once to change it everywhere the variable is used. Variables can be used inline.
 
 Variables are preferable over the find-and-replace functionality. Find-and-replace can inadvertently change information you didn't intend.
 
@@ -67,22 +67,22 @@ Variables are preferable over the find-and-replace functionality. Find-and-repla
     - beta product or feature names 
     - contact information (emails, chat links, phone numbers), especially for support
 
-Additional criteria for variables will be added over time as patterns emerge.
+Additional criteria for variables will be added over time as more patterns emerge.
 
 #### What should not be a variable
 
-- Text that is only reused once or twice on the same page or on up to two pages. This prevents unnecessary maintenance overhead.
+- Text that is only reused once or twice on the same page or on no more than two pages. This prevents unnecessary maintenance overhead.
 
 Learn how to [add variables](https://docs.document360.com/docs/variables).
 
 ### Snippets
 
-Snippets are long-form content (such as a set of steps or standard wording) that allows the content to be changed or updated at any time across every location where that snippet is used. Snippets are their own "blocks" of content and cannot be used inline.
+Snippets are long-form content (such as a set of steps or standard wording) that you can update once to change it everywhere the snippet is used. Snippets are their own "blocks" of content and cannot be used inline.
 
 #### What should be a snippet
 
-- Anything that you find yourself copying and pasting into **multiple** articles
-- Text that is reused often and updated over time, such as disclaimers
+- Anything that you find yourself copying and pasting into **multiple** articles.
+- Text that is reused often and updated over time, such as disclaimers.
 
 Additional criteria for snippets will be added over time as patterns emerge.
 
@@ -95,12 +95,12 @@ Learn how to [add snippets](https://docs.document360.com/docs/snippets).
 
 ### Glossary
 
-Glossary terms automatically display with an underline and display a tool-tip definition when hovered over with the cursor. 
+Glossary terms are automatically underlined and display a tooltip definition when you hover over them.
 
 #### What should be a glossary term
 
-- Industry-specific acronyms, such as LOA, CSR, FOC, CNAM, and PSTN.
-- Industry-specific terms, such as provision, dynamic or nomadic (in relation to emergency services), static emergency services, etc.
+- Industry-specific acronyms: such as LOA, CSR, FOC, CNAM, and PSTN.
+- Industry-specific terms: such as provision, dynamic or nomadic (in relation to emergency services), and static emergency services.
 
 #### What should not be a glossary term
 

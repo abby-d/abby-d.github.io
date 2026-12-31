@@ -2,7 +2,7 @@
 title: Secure API credential transmission
 summary: How-to article on sending API credentials over SFTP, with steps for partners and conditional content for employees.
 featured: true
-draft: true
+draft: false
 document_type:
   - How-to
 audience:
